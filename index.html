@@ -383,6 +383,45 @@
             color: var(--electric-blue);
             margin-bottom: 1rem;
         }
+
+.education-section {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.education-item {
+    margin-bottom: 30px;
+    padding: 20px;
+    border-left: 3px solid var(--electric-blue);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+}
+
+.education-item h3 {
+    color: var(--white);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.education-item p {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+.research-interests {
+    margin-top: 40px;
+}
+
+.research-interests h2 {
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.research-interests p {
+    color: var(--gray);
+    line-height: 2;
+}
         
         .education-grid {
             display: grid;
@@ -733,25 +772,49 @@
     </section>
 
     <!-- EDUCATION -->
-    <section id="education" class="section">
-        <div class="container">
-            <div class="section-header">
-                <span data-en="Education &amp; Research" data-fa="تحصیلات و پژوهش">Education &amp; Research</span>
-            </div>
-            <div class="education-grid">
-                <div class="edu-item">
-                    <h3 data-en="Mechanical Engineering" data-fa="مهندسی مکانیک">Mechanical Engineering</h3>
-                    <p style="opacity: 0.9;">[University Name] | [Graduation Year]</p>
-                </div>
-                <div class="edu-item">
-                    <h3 data-en="Research Interests" data-fa="علاقه‌های پژوهشی">Research Interests</h3>
-                    <p data-en="Turbulence modeling • Conjugate heat transfer • High-fidelity CFD • GPU-accelerated simulations" data-fa="مدل‌سازی آشفتگی • انتقال حرارت هم‌مشت • CFD با دقت بالا • شبیه‌سازی‌های شتاب‌دهی شده با GPU">
-                        Turbulence modeling • Conjugate heat transfer • High-fidelity CFD • GPU-accelerated simulations
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+
+<section class="education-section" id="education">
+
+    <div class="section-title">
+        <h2 data-en="Education" data-fa="تحصیلات">Education</h2>
+    </div>
+
+    <div class="education-item">
+        <h3 data-en="M.Sc. in Mechanical Engineering"
+            data-fa="کارشناسی ارشد مهندسی مکانیک">
+            M.Sc. in Mechanical Engineering
+        </h3>
+        <p data-en="Shiraz University of Technology / Mechanical Engineering"
+           data-fa="دانشگاه صنعتی شیراز / مهندسی مکانیک">
+            Shiraz University of Technology / Mechanical Engineering
+        </p>
+    </div>
+
+    <div class="education-item">
+        <h3 data-en="B.Sc. in Mechanical Engineering"
+            data-fa="کارشناسی مهندسی مکانیک">
+            B.Sc. in Mechanical Engineering
+        </h3>
+        <p data-en="Fasa University"
+           data-fa="دانشگاه فسا">
+            Fasa University
+        </p>
+    </div>
+
+    <div class="research-interests">
+        <h2 data-en="Research Interests"
+            data-fa="علایق پژوهشی">
+            Research Interests
+        </h2>
+
+        <p data-en="Turbulence Modeling • High-Fidelity Computational Fluid Dynamics (CFD) • Aerodynamics • Gas Dynamics"
+           data-fa="مدل‌سازی آشفتگی • دینامیک سیالات محاسباتی با دقت بالا (CFD) • آیرودینامیک • دینامیک گازها">
+            Turbulence Modeling • High-Fidelity Computational Fluid Dynamics (CFD) • Aerodynamics • Gas Dynamics
+        </p>
+    </div>
+
+</section>
+
 
     <!-- CONTACT -->
     <section id="contact" class="section contact-section">
