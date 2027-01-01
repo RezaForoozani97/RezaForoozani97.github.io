@@ -1,653 +1,697 @@
 
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Reza Foroozani | Mechanical Engineer | CFD & Thermal-Fluid Sciences">
-<meta name="author" content="Reza Foroozani">
-<meta name="theme-color" content="#0a1428">
-<title>Reza Foroozani | Mechanical Engineer & CFD</title>
+<meta name="theme-color" content="#080f1d">
+<meta name="description" content="رزومه تخصصی مهندسی مکانیک، دینامیک سیالات محاسباتی، آیرودینامیک و علوم حرارتی-سیال">
+<title>رزومه تخصصی مهندسی مکانیک | Reza Foroozani</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root {
-    --navy:#07111f;
-    --deep:#0d1b2d;
-    --card:#12243a;
-    --cyan:#00d4ff;
-    --cyan2:#00f0ff;
-    --white:#f2f6fc;
-    --muted:#a7b6c8;
-    --border:rgba(255,255,255,.09);
-    --glass:rgba(255,255,255,.045);
+    --bg: #080f1d;
+    --bg2: #0d1728;
+    --card: rgba(18, 32, 52, .78);
+    --border: rgba(148, 163, 184, .15);
+    --text: #edf4fc;
+    --muted: #a8b7ca;
+    --accent: #38d9c5;
+    --accent2: #5b9dff;
+    --font-fa: 'Vazirmatn', sans-serif;
+    --font-en: 'Inter', sans-serif;
 }
 
-* { box-sizing:border-box; margin:0; padding:0; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-html { scroll-behavior:smooth; scroll-padding-top:90px; }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
 
 body {
-    background:var(--navy);
-    color:var(--white);
-    font-family:'Inter','Vazirmatn',sans-serif;
-    line-height:1.7;
-    overflow-x:hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-fa);
+    line-height: 2;
+    overflow-x: hidden;
 }
 
-body.fa {
-    font-family:'Vazirmatn',sans-serif;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(56,217,197,.09), transparent 30%),
+        radial-gradient(circle at 85% 65%, rgba(91,157,255,.09), transparent 30%),
+        var(--bg);
 }
 
-a { color:inherit; }
+body.en {
+    font-family: var(--font-en);
+    line-height: 1.8;
+}
 
-button { font:inherit; }
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
 
 .container {
-    width:min(1180px,92%);
-    margin:auto;
+    width: min(1120px, 90%);
+    margin: auto;
 }
 
-header {
-    position:fixed;
-    inset:0 0 auto;
-    z-index:1000;
-    background:rgba(7,17,31,.82);
-    border-bottom:1px solid var(--border);
-    backdrop-filter:blur(18px);
-}
-
-.nav-container {
-    width:min(1250px,94%);
-    min-height:76px;
-    margin:auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:25px;
-}
-
-.logo {
-    color:var(--cyan);
-    font-size:1.25rem;
-    font-weight:800;
-    text-decoration:none;
-    white-space:nowrap;
-}
-
-.nav-links {
-    display:flex;
-    align-items:center;
-    gap:25px;
-    list-style:none;
-}
-
-.nav-links a {
-    color:var(--muted);
-    font-size:.91rem;
-    text-decoration:none;
-    transition:.25s;
-}
-
-.nav-links a:hover { color:var(--cyan); }
-
-.nav-actions {
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-.lang-switch {
-    display:flex;
-    gap:3px;
-    padding:4px;
-    border:1px solid var(--border);
-    border-radius:30px;
-    background:var(--glass);
-}
-
-.lang-btn {
-    border:0;
-    background:transparent;
-    color:var(--muted);
-    padding:6px 12px;
-    border-radius:20px;
-    cursor:pointer;
-    font-weight:700;
-}
-
-.lang-btn.active {
-    background:var(--cyan);
-    color:var(--navy);
-}
-
-.menu-toggle {
-    display:none;
-    color:white;
-    border:0;
-    background:none;
-    font-size:1.5rem;
-    cursor:pointer;
-}
-
-.hero {
-    min-height:100vh;
-    position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    overflow:hidden;
-    padding:130px 20px 80px;
-    background:
-        radial-gradient(ellipse at 50% 35%,rgba(0,212,255,.13),transparent 55%),
-        linear-gradient(145deg,#07111f,#0b1d32 55%,#07111f);
-}
-
-#hero-canvas {
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    opacity:.55;
-    pointer-events:none;
-}
-
-.hero-content {
-    position:relative;
-    z-index:2;
-    max-width:900px;
-}
-
-.hero-tag {
-    display:inline-block;
-    padding:8px 18px;
-    border:1px solid rgba(0,212,255,.35);
-    border-radius:30px;
-    color:var(--cyan);
-    background:rgba(0,212,255,.06);
-    font-size:.85rem;
-    margin-bottom:25px;
-}
-
-.hero h1 {
-    font-size:clamp(3rem,8vw,6.5rem);
-    line-height:1.15;
-    font-weight:800;
-    letter-spacing:-3px;
-    background:linear-gradient(100deg,#fff,var(--cyan));
-    color:transparent;
-    background-clip:text;
-    -webkit-background-clip:text;
-    margin-bottom:20px;
-}
-
-.hero-subtitle {
-    color:var(--white);
-    font-size:clamp(1.1rem,3vw,1.6rem);
-    margin-bottom:12px;
-}
-
-.hero-description {
-    color:var(--muted);
-    font-size:1rem;
-    max-width:700px;
-    margin:0 auto 35px;
-}
-
-.hero-buttons {
-    display:flex;
-    justify-content:center;
-    gap:14px;
-    flex-wrap:wrap;
-}
-
-.btn {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    padding:13px 25px;
-    border-radius:40px;
-    text-decoration:none;
-    font-weight:700;
-    transition:.3s;
-    border:1px solid var(--cyan);
-}
-
-.btn-primary {
-    color:var(--navy);
-    background:var(--cyan);
-}
-
-.btn-secondary {
-    color:var(--white);
-    background:transparent;
-}
-
-.btn:hover {
-    transform:translateY(-4px);
-    box-shadow:0 12px 30px rgba(0,212,255,.2);
-}
-
-.scroll-note {
-    margin-top:65px;
-    color:var(--muted);
-    font-size:.8rem;
-    letter-spacing:3px;
-}
-
-.section {
-    padding:100px 0;
-}
-
-.section:nth-of-type(even) {
-    background:var(--deep);
+section {
+    padding: 100px 0;
 }
 
 .section-heading {
-    text-align:center;
-    margin-bottom:55px;
+    text-align: center;
+    margin-bottom: 48px;
 }
 
 .section-heading h2 {
-    font-size:clamp(2rem,5vw,2.8rem);
-    color:var(--cyan);
-    margin-bottom:12px;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 span {
+    color: var(--accent);
 }
 
 .section-heading p {
-    color:var(--muted);
+    color: var(--muted);
+    font-size: .95rem;
 }
 
-.about-grid {
-    display:grid;
-    grid-template-columns:1.5fr .8fr;
-    gap:65px;
-    align-items:center;
+.top-line {
+    width: 65px;
+    height: 4px;
+    border-radius: 10px;
+    background: var(--accent);
+    margin: 18px auto 0;
 }
 
-.about-text p {
-    color:#c1ccda;
-    margin-bottom:20px;
-    font-size:1.05rem;
+/* Navbar */
+
+header {
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    top: 0;
+    background: rgba(8,15,29,.83);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: .88rem;
+    color: var(--muted);
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lang-btn {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--card);
+    border-radius: 9px;
+    padding: 7px 13px;
+    cursor: pointer;
+    font-size: .85rem;
+}
+
+.menu-btn {
+    display: none;
+    border: 0;
+    color: var(--text);
+    background: transparent;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 100vh;
+    padding: 130px 0 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.hero-text {
+    text-align: center;
+}
+
+.hero-tag {
+    display: inline-block;
+    border: 1px solid rgba(56,217,197,.3);
+    background: rgba(56,217,197,.08);
+    color: var(--accent);
+    padding: 7px 17px;
+    border-radius: 30px;
+    font-size: .85rem;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+    font-weight: 800;
+    line-height: 1.45;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 650px;
+    margin: 12px auto 30px;
+    line-height: 2.1;
+    text-align: center;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.btn-primary {
+    color: #07131e;
+    background: var(--accent);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(56,217,197,.2);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--card);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.profile-wrap {
+    display: flex;
+    justify-content: center;
+    position: relative;
 }
 
 .profile-frame {
-    max-width:310px;
-    margin:auto;
-    padding:8px;
-    border:1px solid rgba(0,212,255,.4);
-    border-radius:25px;
-    box-shadow:0 20px 60px rgba(0,0,0,.3);
+    width: min(310px, 75vw);
+    aspect-ratio: 1;
+    border-radius: 28px;
+    padding: 7px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    transform: rotate(-3deg);
+    box-shadow: 0 25px 70px rgba(0,0,0,.35);
 }
 
 .profile-frame img {
-    display:block;
-    width:100%;
-    border-radius:19px;
-    object-fit:cover;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 23px;
+    transform: rotate(3deg);
+    background: var(--bg2);
 }
 
+.hero-caption {
+    margin-top: 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* About */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.about-card, .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: .96rem;
+    line-height: 2.25;
+    text-align: justify;
+    margin-bottom: 17px;
+}
+
+.info-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+.info-row:last-child {
+    border-bottom: 0;
+}
+
+.info-row i {
+    color: var(--accent);
+    margin-top: 7px;
+}
+
+/* Expertise */
+
 .expertise-grid {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
 .expertise-card {
-    padding:28px;
-    background:var(--glass);
-    border:1px solid var(--border);
-    border-radius:18px;
-    transition:.3s;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 28px;
+    transition: .3s;
 }
 
 .expertise-card:hover {
-    transform:translateY(-7px);
-    border-color:var(--cyan);
-    background:rgba(0,212,255,.06);
+    transform: translateY(-6px);
+    border-color: rgba(56,217,197,.5);
 }
 
-.expertise-card i {
-    color:var(--cyan);
-    font-size:1.8rem;
-    margin-bottom:18px;
+.expertise-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: rgba(56,217,197,.1);
+    border-radius: 13px;
+    font-size: 1.2rem;
+    margin-bottom: 18px;
 }
 
 .expertise-card h3 {
-    font-size:1.15rem;
-    margin-bottom:12px;
+    font-size: 1.08rem;
+    margin-bottom: 10px;
 }
 
 .expertise-card p {
-    color:var(--muted);
-    font-size:.93rem;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 2;
 }
 
-.project-grid {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
+/* Projects */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
 }
 
 .project-card {
-    display:flex;
-    flex-direction:column;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:18px;
-    overflow:hidden;
-    transition:.3s;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 28px;
+    transition: .3s;
 }
 
 .project-card:hover {
-    transform:translateY(-7px);
-    border-color:rgba(0,212,255,.5);
+    transform: translateY(-5px);
+    border-color: rgba(56,217,197,.45);
 }
 
-.project-image {
-    height:190px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    overflow:hidden;
-    background:linear-gradient(135deg,#173c5e,#0a1729);
+.project-icon {
+    color: var(--accent);
+    font-size: 1.6rem;
+    margin-bottom: 18px;
 }
 
-.project-image i {
-    font-size:4rem;
-    color:var(--cyan);
-    opacity:.8;
+.project-card h3 {
+    margin-bottom: 12px;
+    font-size: 1.08rem;
 }
 
-.project-image span {
-    position:absolute;
-    bottom:12px;
-    right:15px;
-    color:rgba(255,255,255,.5);
-    font-size:.7rem;
-    letter-spacing:3px;
+.project-card p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 2;
 }
 
-.project-info {
-    padding:24px;
-    display:flex;
-    flex-direction:column;
-    flex:1;
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
 }
 
-.project-info h3 {
-    font-size:1.15rem;
-    margin-bottom:12px;
-    line-height:1.5;
+.project-tags span {
+    color: var(--accent);
+    background: rgba(56,217,197,.08);
+    border: 1px solid rgba(56,217,197,.15);
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: .75rem;
 }
 
-.project-info p {
-    color:var(--muted);
-    font-size:.9rem;
-    margin-bottom:12px;
-}
-
-.project-meta {
-    font-size:.85rem!important;
-    color:#d2deea!important;
-}
-
-.project-link {
-    display:inline-block;
-    align-self:flex-start;
-    margin-top:auto;
-    padding:9px 18px;
-    background:rgba(0,212,255,.12);
-    color:var(--cyan);
-    border:1px solid rgba(0,212,255,.3);
-    border-radius:25px;
-    text-decoration:none;
-    font-size:.85rem;
-    font-weight:700;
-}
+/* Skills */
 
 .skills-grid {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
 }
 
 .skill-item {
-    padding:25px 15px;
-    text-align:center;
-    background:var(--glass);
-    border:1px solid var(--border);
-    border-radius:15px;
-    transition:.3s;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 19px 12px;
+    text-align: center;
+    transition: .25s;
 }
 
 .skill-item:hover {
-    border-color:var(--cyan);
-    transform:translateY(-5px);
+    transform: translateY(-4px);
+    border-color: var(--accent);
 }
 
 .skill-item i {
-    display:block;
-    color:var(--cyan);
-    font-size:2.2rem;
-    margin-bottom:12px;
+    display: block;
+    font-size: 1.45rem;
+    color: var(--accent);
+    margin-bottom: 10px;
 }
 
-.skill-item h3 {
-    font-size:1rem;
+.skill-item span {
+    font-size: .87rem;
+    font-weight: 600;
 }
 
-.education-list {
-    max-width:850px;
-    margin:auto;
+/* Education */
+
+.timeline {
+    max-width: 760px;
+    margin: auto;
+    position: relative;
 }
 
-.education-item {
-    padding:25px 30px;
-    margin-bottom:18px;
-    background:var(--glass);
-    border:1px solid var(--border);
-    border-left:3px solid var(--cyan);
-    border-radius:12px;
+.timeline-item {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
 }
 
-[dir="rtl"] .education-item {
-    border-left:1px solid var(--border);
-    border-right:3px solid var(--cyan);
+.timeline-item h3 {
+    font-size: 1.05rem;
+    margin-bottom: 7px;
 }
 
-.education-item h3 {
-    margin-bottom:8px;
+.timeline-item p {
+    color: var(--muted);
+    font-size: .9rem;
 }
 
-.education-item p {
-    color:var(--muted);
+.timeline-date {
+    display: inline-block;
+    color: var(--accent);
+    font-size: .8rem;
+    margin-bottom: 10px;
 }
 
-.research-box {
-    margin-top:35px;
-    padding:28px;
-    border-radius:16px;
-    background:rgba(0,212,255,.05);
-    border:1px solid rgba(0,212,255,.2);
-}
-
-.research-box h3 {
-    color:var(--cyan);
-    margin-bottom:12px;
-}
-
-.research-box p {
-    color:var(--muted);
-}
-
-.contact-grid {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
+/* Contact */
 
 .contact-card {
-    text-align:center;
-    padding:30px 18px;
-    border:1px solid var(--border);
-    background:var(--glass);
-    border-radius:17px;
-    transition:.3s;
+    max-width: 800px;
+    margin: auto;
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    text-align: center;
 }
 
-.contact-card:hover {
-    border-color:var(--cyan);
-    transform:translateY(-5px);
+.contact-card > p {
+    color: var(--muted);
+    margin-bottom: 30px;
 }
 
-.contact-card i {
-    color:var(--cyan);
-    font-size:2.4rem;
-    margin-bottom:15px;
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
 }
 
-.contact-card h3 {
-    margin-bottom:10px;
+.contact-links a {
+    min-width: 135px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 17px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    font-size: .88rem;
+    transition: .25s;
 }
 
-.contact-card a {
-    color:var(--muted);
-    text-decoration:none;
-    overflow-wrap:anywhere;
-    font-size:.9rem;
+.contact-links a i {
+    color: var(--accent);
+    font-size: 1.1rem;
 }
 
-.contact-card a:hover { color:var(--cyan); }
+.contact-links a:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+/* Footer */
 
 footer {
-    padding:30px 15px;
-    text-align:center;
-    color:var(--muted);
-    background:#040a13;
-    font-size:.85rem;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: .82rem;
 }
 
+/* Reveal */
+
 .reveal {
-    opacity:0;
-    transform:translateY(25px);
-    transition:opacity .7s ease,transform .7s ease;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
 }
 
 .reveal.visible {
-    opacity:1;
-    transform:translateY(0);
+    opacity: 1;
+    transform: translateY(0);
 }
 
-[dir="rtl"] .hero h1 {
-    letter-spacing:0;
-}
+/* Responsive */
 
-[dir="rtl"] .hero-description,
-[dir="rtl"] .about-text,
-[dir="rtl"] .project-info,
-[dir="rtl"] .education-list,
-[dir="rtl"] .research-box {
-    text-align:right;
-}
-
-[dir="rtl"] .hero-buttons {
-    direction:rtl;
-}
-
-@media(max-width:950px) {
+@media(max-width: 900px) {
     .nav-links {
-        gap:13px;
+        gap: 14px;
     }
 
-    .nav-links a { font-size:.8rem; }
-
-    .expertise-grid,
-    .project-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
-}
-
-@media(max-width:760px) {
-    .nav-container { min-height:68px; }
-
-    .menu-toggle { display:block; }
-
-    .nav-links {
-        position:fixed;
-        top:68px;
-        left:0;
-        right:0;
-        height:calc(100vh - 68px);
-        padding:35px 20px;
-        display:flex;
-        flex-direction:column;
-        align-items:center;
-        gap:25px;
-        background:rgba(7,17,31,.98);
-        transform:translateX(-100%);
-        transition:transform .3s ease;
+    .nav-links a {
+        font-size: .78rem;
     }
 
-    [dir="rtl"] .nav-links {
-        transform:translateX(100%);
-    }
-
-    .nav-links.open {
-        transform:translateX(0);
-    }
-
-    .nav-links a { font-size:1.05rem; }
-
-    .about-grid {
-        grid-template-columns:1fr;
-        gap:35px;
-    }
-
-    .about-text { order:2; }
-    .profile-frame { order:1; max-width:240px; }
-
-    .expertise-grid,
-    .project-grid,
-    .contact-grid {
-        grid-template-columns:1fr;
+    .hero-content {
+        gap: 35px;
     }
 
     .skills-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .section { padding:75px 0; }
-
-    .hero h1 { letter-spacing:-1px; }
-
-    .hero-buttons {
-        flex-direction:column;
-        align-items:center;
-    }
-
-    .hero-buttons .btn {
-        width:min(280px,100%);
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        scroll-behavior:auto!important;
-        animation:none!important;
-        transition:none!important;
+@media(max-width: 700px) {
+    section {
+        padding: 75px 0;
     }
 
-    .reveal {
-        opacity:1;
-        transform:none;
+    .navbar {
+        height: 68px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        padding: 20px 5%;
+        background: #0d1728;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    body.en .nav-links {
+        right: 0;
+        left: 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 11px 0;
+        font-size: .9rem;
+    }
+
+    .hero {
+        padding-top: 115px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .profile-wrap {
+        grid-row: 1;
+    }
+
+    .profile-frame {
+        width: 220px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .about-grid,
+    .expertise-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-card {
+        padding: 27px 18px;
+    }
+}
+
+@media(max-width: 380px) {
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-links a {
+        min-width: 115px;
     }
 }
 </style>
@@ -656,275 +700,278 @@ footer {
 <body>
 
 <header>
-    <nav class="nav-container">
-        <a href="#home" class="logo">
-            <i class="fas fa-atom"></i> Reza Foroozani
-        </a>
+    <div class="container navbar">
+        <a href="#home" class="logo">Reza Foroozani</a>
 
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#home" data-en="Home" data-fa="خانه">Home</a></li>
-            <li><a href="#about" data-en="About" data-fa="درباره من">About</a></li>
-            <li><a href="#expertise" data-en="Expertise" data-fa="تخصص‌ها">Expertise</a></li>
-            <li><a href="#projects" data-en="Projects" data-fa="پروژه‌ها">Projects</a></li>
-            <li><a href="#skills" data-en="Skills" data-fa="مهارت‌ها">Skills</a></li>
-            <li><a href="#education" data-en="Education" data-fa="تحصیلات">Education</a></li>
-            <li><a href="#contact" data-en="Contact" data-fa="تماس">Contact</a></li>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" data-fa="خانه" data-en="Home">خانه</a></li>
+            <li><a href="#about" data-fa="درباره من" data-en="About">درباره من</a></li>
+            <li><a href="#expertise" data-fa="تخصص‌ها" data-en="Expertise">تخصص‌ها</a></li>
+            <li><a href="#projects" data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</a></li>
+            <li><a href="#skills" data-fa="مهارت‌ها" data-en="Skills">مهارت‌ها</a></li>
+            <li><a href="#education" data-fa="تحصیلات" data-en="Education">تحصیلات</a></li>
+            <li><a href="#contact" data-fa="تماس" data-en="Contact">تماس</a></li>
         </ul>
 
         <div class="nav-actions">
-            <div class="lang-switch">
-                <button class="lang-btn active" data-lang="en">EN</button>
-                <button class="lang-btn" data-lang="fa">FA</button>
-            </div>
-
-            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <button class="lang-btn" id="langBtn" type="button">EN</button>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="منو">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
-    </nav>
+    </div>
 </header>
 
 <main>
 
+<!-- Hero -->
 <section class="hero" id="home">
-    <canvas id="hero-canvas"></canvas>
+    <div class="container hero-content">
 
-    <div class="hero-content">
-        <div class="hero-tag" data-en="MECHANICAL ENGINEERING PORTFOLIO" data-fa="وب‌سایت تخصصی مهندسی مکانیک">
-            MECHANICAL ENGINEERING PORTFOLIO
-        </div>
+        <div class="hero-text">
+            <span class="hero-tag"
+                  data-fa="رزومه تخصصی مهندسی مکانیک"
+                  data-en="Mechanical Engineering Portfolio">
+                رزومه تخصصی مهندسی مکانیک
+            </span>
 
-        <h1>Reza Foroozani</h1>
+            <h1>
+                <span data-fa="مهندس مکانیک"
+                      data-en="Mechanical Engineer">مهندس مکانیک</span>
+                <br>
+                <span data-fa="CFD و علوم حرارتی-سیال"
+                      data-en="CFD & Thermal-Fluid Sciences">CFD و علوم حرارتی-سیال</span>
+            </h1>
 
-        <p class="hero-subtitle"
-           data-en="Mechanical Engineer | CFD & Thermal-Fluid Sciences"
-           data-fa="مهندس مکانیک | دینامیک سیالات محاسباتی و علوم حرارتی-سیال">
-            Mechanical Engineer | CFD & Thermal-Fluid Sciences
-        </p>
+            <p class="hero-subtitle"
+               data-fa="درک جریان سیال و انتقال حرارت از طریق شبیه‌سازی‌های محاسباتی."
+               data-en="Understanding fluid flow and heat transfer through computational simulations.">
+                درک جریان سیال و انتقال حرارت از طریق شبیه‌سازی‌های محاسباتی.
+            </p>
 
-        <p class="hero-description"
-           data-en="Understanding fluid flow and heat transfer through computational simulation."
-           data-fa="درک جریان سیال و انتقال حرارت از طریق شبیه‌سازی‌های محاسباتی.">
-            Understanding fluid flow and heat transfer through computational simulation.
-        </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-folder-open"></i>
+                    <span data-fa="مشاهده پروژه‌ها" data-en="View Projects">مشاهده پروژه‌ها</span>
+                </a>
 
-        <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">
-                <i class="fas fa-rocket"></i>
-                <span data-en="Explore Projects" data-fa="مشاهده پروژه‌ها">Explore Projects</span>
-            </a>
-
-            <a href="https://github.com/RezaForoozani97" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                <i class="fab fa-github"></i>
-                <span data-en="View GitHub" data-fa="مشاهده گیت‌هاب">View GitHub</span>
-            </a>
-
-            <a href="#contact" class="btn btn-secondary">
-                <i class="fas fa-envelope"></i>
-                <span data-en="Contact Me" data-fa="تماس با من">Contact Me</span>
-            </a>
-        </div>
-
-        <div class="scroll-note">
-            <i class="fas fa-computer-mouse"></i>
-            <span data-en="SCROLL TO EXPLORE" data-fa="برای مشاهده بیشتر اسکرول کنید">SCROLL TO EXPLORE</span>
-        </div>
-    </div>
-</section>
-
-<section class="section" id="about">
-    <div class="container">
-        <div class="section-heading reveal">
-            <h2 data-en="About Me" data-fa="درباره من">About Me</h2>
-            <p data-en="A little introduction" data-fa="معرفی کوتاه">A little introduction</p>
-        </div>
-
-        <div class="about-grid reveal">
-            <div class="about-text">
-                <p data-en="I am a Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and Thermal-Fluid Sciences. My interests include understanding complex fluid flows, heat transfer phenomena, and thermodynamic systems through numerical simulation and scientific computing."
-                   data-fa="من مهندس مکانیک با تمرکز بر دینامیک سیالات محاسباتی (CFD) و علوم حرارتی-سیال هستم. علاقه‌مندی‌های من شامل بررسی جریان‌های پیچیده سیال، پدیده‌های انتقال حرارت و سیستم‌های ترمودینامیکی از طریق شبیه‌سازی عددی و محاسبات علمی است.">
-                    I am a Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and Thermal-Fluid Sciences. My interests include understanding complex fluid flows, heat transfer phenomena, and thermodynamic systems through numerical simulation and scientific computing.
-                </p>
-
-                <p data-en="I am interested in applying mathematics, numerical methods, and engineering principles to real-world problems. I work with tools such as ANSYS Fluent, OpenFOAM, MATLAB, and Python."
-                   data-fa="به کاربرد ریاضیات، روش‌های عددی و اصول مهندسی برای حل مسائل واقعی علاقه‌مندم. از ابزارهایی مانند ANSYS Fluent، OpenFOAM، MATLAB و Python در زمینه‌های مرتبط استفاده می‌کنم.">
-                    I am interested in applying mathematics, numerical methods, and engineering principles to real-world problems. I work with tools such as ANSYS Fluent, OpenFOAM, MATLAB, and Python.
-                </p>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i>
+                    <span data-fa="ارتباط با من" data-en="Contact Me">ارتباط با من</span>
+                </a>
             </div>
 
+            <p class="hero-caption"
+               data-fa="رزومه تخصصی مهندسی مکانیک"
+               data-en="Professional Mechanical Engineering Resume">
+                رزومه تخصصی مهندسی مکانیک
+            </p>
+        </div>
+
+        <div class="profile-wrap">
             <div class="profile-frame">
                 <img src="assets/40281.jpg" alt="Reza Foroozani - Mechanical Engineer">
             </div>
         </div>
+
     </div>
 </section>
 
-<section class="section" id="expertise">
+<!-- About -->
+<section id="about">
     <div class="container">
         <div class="section-heading reveal">
-            <h2 data-en="Technical Expertise" data-fa="تخصص‌های فنی">Technical Expertise</h2>
-            <p data-en="Core engineering fields" data-fa="حوزه‌های تخصصی مهندسی">Core engineering fields</p>
+            <h2 data-fa="درباره <span>من</span>" data-en="About <span>Me</span>">
+                درباره <span>من</span>
+            </h2>
+            <p data-fa="آشنایی با زمینه‌های علمی و تخصصی من"
+               data-en="An overview of my academic and technical interests">
+                آشنایی با زمینه‌های علمی و تخصصی من
+            </p>
+            <div class="top-line"></div>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card reveal">
+                <p
+                data-fa="من مهندس مکانیک با تمرکز بر دینامیک سیالات محاسباتی (CFD) و علوم حرارتی-سیال هستم. حوزه‌های مورد علاقه من شامل تحلیل جریان‌های پیچیده سیال، آیرودینامیک، دینامیک گازها، پدیده‌های انتقال حرارت و سیستم‌های ترمودینامیکی با تکیه بر شبیه‌سازی عددی و محاسبات علمی است."
+                data-en="I am a Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and thermal-fluid sciences. My areas of interest include complex fluid flows, aerodynamics, gas dynamics, heat transfer phenomena, and thermodynamic systems, with an emphasis on numerical simulation and scientific computing.">
+                    من مهندس مکانیک با تمرکز بر دینامیک سیالات محاسباتی (CFD) و علوم حرارتی-سیال هستم. حوزه‌های مورد علاقه من شامل تحلیل جریان‌های پیچیده سیال، آیرودینامیک، دینامیک گازها، پدیده‌های انتقال حرارت و سیستم‌های ترمودینامیکی با تکیه بر شبیه‌سازی عددی و محاسبات علمی است.
+                </p>
+
+                <p
+                data-fa="به‌کارگیری ریاضیات، روش‌های عددی و اصول مهندسی برای حل مسائل واقعی از علاقه‌مندی‌های من است. در زمینه شبیه‌سازی، تحلیل و مدل‌سازی محاسباتی از ابزارهایی مانند ANSYS Fluent، ANSYS CFX، OpenFOAM، COMSOL Multiphysics، Python و Fortran استفاده می‌کنم."
+                data-en="I am interested in applying mathematics, numerical methods, and engineering principles to solve real-world problems. I work with engineering and scientific tools such as ANSYS Fluent, ANSYS CFX, OpenFOAM, COMSOL Multiphysics, Python, and Fortran for simulation, analysis, and computational modeling.">
+                    به‌کارگیری ریاضیات، روش‌های عددی و اصول مهندسی برای حل مسائل واقعی از علاقه‌مندی‌های من است. در زمینه شبیه‌سازی، تحلیل و مدل‌سازی محاسباتی از ابزارهایی مانند ANSYS Fluent، ANSYS CFX، OpenFOAM، COMSOL Multiphysics، Python و Fortran استفاده می‌کنم.
+                </p>
+            </div>
+
+            <div class="info-card reveal">
+                <h3 data-fa="اطلاعات تخصصی" data-en="Professional Overview">اطلاعات تخصصی</h3>
+
+                <div class="info-row">
+                    <i class="fas fa-user-graduate"></i>
+                    <span data-fa="رشته: مهندسی مکانیک"
+                          data-en="Field: Mechanical Engineering">رشته: مهندسی مکانیک</span>
+                </div>
+
+                <div class="info-row">
+                    <i class="fas fa-flask"></i>
+                    <span data-fa="تمرکز: دینامیک سیالات محاسباتی"
+                          data-en="Focus: Computational Fluid Dynamics">تمرکز: دینامیک سیالات محاسباتی</span>
+                </div>
+
+                <div class="info-row">
+                    <i class="fas fa-wind"></i>
+                    <span data-fa="زمینه‌ها: آیرودینامیک و دینامیک گازها"
+                          data-en="Areas: Aerodynamics and Gas Dynamics">زمینه‌ها: آیرودینامیک و دینامیک گازها</span>
+                </div>
+
+                <div class="info-row">
+                    <i class="fas fa-temperature-high"></i>
+                    <span data-fa="زمینه: علوم حرارتی-سیال"
+                          data-en="Area: Thermal-Fluid Sciences">زمینه: علوم حرارتی-سیال</span>
+                </div>
+
+                <div class="info-row">
+                    <i class="fas fa-laptop-code"></i>
+                    <span data-fa="ابزارها: نرم‌افزارهای مهندسی و برنامه‌نویسی"
+                          data-en="Tools: Engineering Software and Programming">ابزارها: نرم‌افزارهای مهندسی و برنامه‌نویسی</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Expertise -->
+<section id="expertise">
+    <div class="container">
+        <div class="section-heading reveal">
+            <h2 data-fa="تخصص‌های <span>فنی</span>" data-en="Technical <span>Expertise</span>">
+                تخصص‌های <span>فنی</span>
+            </h2>
+            <p data-fa="حوزه‌های اصلی مورد علاقه و فعالیت تخصصی"
+               data-en="My main technical areas of interest">
+                حوزه‌های اصلی مورد علاقه و فعالیت تخصصی
+            </p>
+            <div class="top-line"></div>
         </div>
 
         <div class="expertise-grid">
 
-            <article class="expertise-card reveal">
-                <i class="fas fa-wind"></i>
-                <h3 data-en="Computational Fluid Dynamics" data-fa="دینامیک سیالات محاسباتی">Computational Fluid Dynamics</h3>
-                <p data-en="Numerical simulation of incompressible and compressible flows using computational methods."
-                   data-fa="شبیه‌سازی عددی جریان‌های تراکم‌پذیر و تراکم‌ناپذیر با استفاده از روش‌های محاسباتی.">
-                    Numerical simulation of incompressible and compressible flows using computational methods.
+            <div class="expertise-card reveal">
+                <div class="expertise-icon"><i class="fas fa-water"></i></div>
+                <h3 data-fa="دینامیک سیالات محاسباتی (CFD)"
+                    data-en="Computational Fluid Dynamics (CFD)">دینامیک سیالات محاسباتی (CFD)</h3>
+                <p data-fa="مدل‌سازی عددی و شبیه‌سازی جریان سیال، تحلیل میدان سرعت و فشار و بررسی رفتار جریان."
+                   data-en="Numerical modeling and simulation of fluid flow, velocity and pressure fields, and flow behavior.">
+                    مدل‌سازی عددی و شبیه‌سازی جریان سیال، تحلیل میدان سرعت و فشار و بررسی رفتار جریان.
                 </p>
-            </article>
+            </div>
 
-            <article class="expertise-card reveal">
-                <i class="fas fa-water"></i>
-                <h3 data-en="Fluid Mechanics" data-fa="مکانیک سیالات">Fluid Mechanics</h3>
-                <p data-en="Turbulence modeling, boundary layers, multiphase flows, and vortex dynamics."
-                   data-fa="مدل‌سازی آشفتگی، لایه‌های مرزی، جریان‌های چندفازی و دینامیک گردابه‌ها.">
-                    Turbulence modeling, boundary layers, multiphase flows, and vortex dynamics.
+            <div class="expertise-card reveal">
+                <div class="expertise-icon"><i class="fas fa-plane"></i></div>
+                <h3 data-fa="آیرودینامیک" data-en="Aerodynamics">آیرودینامیک</h3>
+                <p data-fa="تحلیل نیروهای آیرودینامیکی، رفتار جریان اطراف اجسام و بررسی مشخصه‌های آیرودینامیکی."
+                   data-en="Analysis of aerodynamic forces, flow around bodies, and aerodynamic characteristics.">
+                    تحلیل نیروهای آیرودینامیکی، رفتار جریان اطراف اجسام و بررسی مشخصه‌های آیرودینامیکی.
                 </p>
-            </article>
+            </div>
 
-            <article class="expertise-card reveal">
-                <i class="fas fa-temperature-half"></i>
-                <h3 data-en="Heat Transfer" data-fa="انتقال حرارت">Heat Transfer</h3>
-                <p data-en="Conduction, convection, radiation, and conjugate heat transfer."
-                   data-fa="رسانش، جابه‌جایی، تشعشع و انتقال حرارت مزدوج.">
-                    Conduction, convection, radiation, and conjugate heat transfer.
+            <div class="expertise-card reveal">
+                <div class="expertise-icon"><i class="fas fa-gauge-high"></i></div>
+                <h3 data-fa="دینامیک گازها" data-en="Gas Dynamics">دینامیک گازها</h3>
+                <p data-fa="بررسی جریان‌های تراکم‌پذیر، امواج ضربه‌ای و پدیده‌های مرتبط با جریان گاز در سرعت‌های بالا."
+                   data-en="Study of compressible flows, shock waves, and high-speed gas flow phenomena.">
+                    بررسی جریان‌های تراکم‌پذیر، امواج ضربه‌ای و پدیده‌های مرتبط با جریان گاز در سرعت‌های بالا.
                 </p>
-            </article>
+            </div>
 
-            <article class="expertise-card reveal">
-                <i class="fas fa-temperature-high"></i>
-                <h3 data-en="Thermodynamics" data-fa="ترمودینامیک">Thermodynamics</h3>
-                <p data-en="Thermodynamic cycle analysis, energy efficiency, and exergy evaluation."
-                   data-fa="تحلیل چرخه‌های ترمودینامیکی، بازده انرژی و ارزیابی اکسرژی.">
-                    Thermodynamic cycle analysis, energy efficiency, and exergy evaluation.
+            <div class="expertise-card reveal">
+                <div class="expertise-icon"><i class="fas fa-temperature-high"></i></div>
+                <h3 data-fa="انتقال حرارت" data-en="Heat Transfer">انتقال حرارت</h3>
+                <p data-fa="تحلیل هدایت، جابه‌جایی و تشعشع حرارتی و بررسی عملکرد سیستم‌های انتقال حرارت."
+                   data-en="Analysis of conduction, convection, radiation, and heat transfer systems.">
+                    تحلیل هدایت، جابه‌جایی و تشعشع حرارتی و بررسی عملکرد سیستم‌های انتقال حرارت.
                 </p>
-            </article>
-
-            <article class="expertise-card reveal">
-                <i class="fas fa-cubes"></i>
-                <h3 data-en="Numerical Methods" data-fa="روش‌های عددی">Numerical Methods</h3>
-                <p data-en="Finite difference, finite volume, and finite element methods for engineering problems."
-                   data-fa="روش‌های تفاضل محدود، حجم محدود و اجزای محدود برای مسائل مهندسی.">
-                    Finite difference, finite volume, and finite element methods for engineering problems.
-                </p>
-            </article>
-
-            <article class="expertise-card reveal">
-                <i class="fas fa-microchip"></i>
-                <h3 data-en="Scientific Computing" data-fa="محاسبات علمی">Scientific Computing</h3>
-                <p data-en="Scientific programming, computational modeling, and data analysis."
-                   data-fa="برنامه‌نویسی علمی، مدل‌سازی محاسباتی و تحلیل داده‌ها.">
-                    Scientific programming, computational modeling, and data analysis.
-                </p>
-            </article>
+            </div>
 
         </div>
     </div>
 </section>
 
-<section class="section" id="projects">
+<!-- Projects -->
+<section id="projects">
     <div class="container">
         <div class="section-heading reveal">
-            <h2 data-en="Engineering Projects" data-fa="پروژه‌های مهندسی">Engineering Projects</h2>
-            <p data-en="Selected computational and engineering studies" data-fa="نمونه‌ای از مطالعات محاسباتی و مهندسی">Selected computational and engineering studies</p>
+            <h2 data-fa="پروژه‌های <span>تخصصی</span>" data-en="Technical <span>Projects</span>">
+                پروژه‌های <span>تخصصی</span>
+            </h2>
+            <p data-fa="نمونه‌ای از زمینه‌های پروژه و فعالیت‌های مهندسی"
+               data-en="Selected engineering project areas">
+                نمونه‌ای از زمینه‌های پروژه و فعالیت‌های مهندسی
+            </p>
+            <div class="top-line"></div>
         </div>
 
-        <div class="project-grid">
+        <div class="projects-grid">
 
             <article class="project-card reveal">
-                <div class="project-image">
-                    <i class="fas fa-gauge-high"></i>
-                    <span>CFD / RANS</span>
-                </div>
-
-                <div class="project-info">
-                    <h3 data-en="Channel Flow with Reynolds Stress Transport Model"
-                        data-fa="جریان کانال با مدل انتقال تنش رینولدز">
-                        Channel Flow with Reynolds Stress Transport Model
-                    </h3>
-
-                    <p data-en="RANS turbulence modeling for fully developed channel flow at Re = 5000."
-                       data-fa="مدل‌سازی آشفتگی RANS برای جریان کاملاً توسعه‌یافته در کانال با عدد رینولدز ۵۰۰۰.">
-                        RANS turbulence modeling for fully developed channel flow at Re = 5000.
-                    </p>
-
-                    <p class="project-meta" data-en="Method: Finite Volume Method and turbulence modeling."
-                       data-fa="روش: روش حجم محدود و مدل‌سازی آشفتگی.">
-                        Method: Finite Volume Method and turbulence modeling.
-                    </p>
-
-                    <p class="project-meta" data-en="Software: ANSYS Fluent, OpenFOAM"
-                       data-fa="نرم‌افزار: ANSYS Fluent، OpenFOAM">
-                        Software: ANSYS Fluent, OpenFOAM
-                    </p>
-
-                    <a href="#" class="project-link" data-en="View Results" data-fa="مشاهده نتایج">View Results</a>
+                <div class="project-icon"><i class="fas fa-water"></i></div>
+                <h3 data-fa="شبیه‌سازی جریان سیال با CFD"
+                    data-en="CFD Fluid Flow Simulation">شبیه‌سازی جریان سیال با CFD</h3>
+                <p data-fa="مدل‌سازی و تحلیل عددی جریان سیال با استفاده از نرم‌افزارهای تخصصی CFD و بررسی توزیع سرعت و فشار."
+                   data-en="Numerical modeling and analysis of fluid flow using CFD software, including velocity and pressure distribution.">
+                    مدل‌سازی و تحلیل عددی جریان سیال با استفاده از نرم‌افزارهای تخصصی CFD و بررسی توزیع سرعت و فشار.
+                </p>
+                <div class="project-tags">
+                    <span>ANSYS Fluent</span>
+                    <span>CFD</span>
+                    <span>Post-processing</span>
                 </div>
             </article>
 
             <article class="project-card reveal">
-                <div class="project-image" style="background:linear-gradient(135deg,#49316b,#14223d)">
-                    <i class="fas fa-cube"></i>
-                    <span>HEAT TRANSFER</span>
-                </div>
-
-                <div class="project-info">
-                    <h3 data-en="Conjugate Heat Transfer in Heat Exchanger"
-                        data-fa="انتقال حرارت مزدوج در مبدل حرارتی">
-                        Conjugate Heat Transfer in Heat Exchanger
-                    </h3>
-
-                    <p data-en="Steady-state conjugate heat transfer analysis of a shell-and-tube heat exchanger."
-                       data-fa="تحلیل انتقال حرارت مزدوج در حالت پایدار برای یک مبدل حرارتی پوسته و لوله.">
-                        Steady-state conjugate heat transfer analysis of a shell-and-tube heat exchanger.
-                    </p>
-
-                    <p class="project-meta" data-en="Method: Energy equation coupling and interface continuity."
-                       data-fa="روش: کوپل معادله انرژی و پیوستگی در فصل مشترک جامد و سیال.">
-                        Method: Energy equation coupling and interface continuity.
-                    </p>
-
-                    <p class="project-meta" data-en="Software: ANSYS Fluent"
-                       data-fa="نرم‌افزار: ANSYS Fluent">
-                        Software: ANSYS Fluent
-                    </p>
-
-                    <a href="#" class="project-link" data-en="View Results" data-fa="مشاهده نتایج">View Results</a>
+                <div class="project-icon"><i class="fas fa-wind"></i></div>
+                <h3 data-fa="تحلیل آیرودینامیکی"
+                    data-en="Aerodynamic Analysis">تحلیل آیرودینامیکی</h3>
+                <p data-fa="بررسی رفتار جریان اطراف اجسام و تحلیل مشخصه‌های آیرودینامیکی با استفاده از روش‌های عددی."
+                   data-en="Investigation of flow around bodies and analysis of aerodynamic characteristics using numerical methods.">
+                    بررسی رفتار جریان اطراف اجسام و تحلیل مشخصه‌های آیرودینامیکی با استفاده از روش‌های عددی.
+                </p>
+                <div class="project-tags">
+                    <span>ANSYS CFX</span>
+                    <span>Aerodynamics</span>
+                    <span>CFD</span>
                 </div>
             </article>
 
             <article class="project-card reveal">
-                <div class="project-image" style="background:linear-gradient(135deg,#174e43,#10253a)">
-                    <i class="fas fa-water"></i>
-                    <span>VORTEX DYNAMICS</span>
+                <div class="project-icon"><i class="fas fa-temperature-half"></i></div>
+                <h3 data-fa="تحلیل انتقال حرارت"
+                    data-en="Heat Transfer Analysis">تحلیل انتقال حرارت</h3>
+                <p data-fa="مدل‌سازی و بررسی عددی پدیده‌های انتقال حرارت و تحلیل توزیع دما در سیستم‌های حرارتی."
+                   data-en="Numerical modeling of heat transfer phenomena and temperature distribution in thermal systems.">
+                    مدل‌سازی و بررسی عددی پدیده‌های انتقال حرارت و تحلیل توزیع دما در سیستم‌های حرارتی.
+                </p>
+                <div class="project-tags">
+                    <span>COMSOL</span>
+                    <span>Thermal Analysis</span>
                 </div>
+            </article>
 
-                <div class="project-info">
-                    <h3 data-en="Vortex Shedding behind a Cylinder"
-                        data-fa="تشکیل گردابه در پشت استوانه">
-                        Vortex Shedding behind a Cylinder
-                    </h3>
-
-                    <p data-en="Numerical study of unsteady flow and vortex shedding behind a circular cylinder."
-                       data-fa="مطالعه عددی جریان ناپایا و ریزش گردابه در پشت یک استوانه دایره‌ای.">
-                        Numerical study of unsteady flow and vortex shedding behind a circular cylinder.
-                    </p>
-
-                    <p class="project-meta" data-en="Method: Unsteady flow simulation and flow visualization."
-                       data-fa="روش: شبیه‌سازی جریان ناپایا و مصورسازی جریان.">
-                        Method: Unsteady flow simulation and flow visualization.
-                    </p>
-
-                    <p class="project-meta" data-en="Software: OpenFOAM"
-                       data-fa="نرم‌افزار: OpenFOAM">
-                        Software: OpenFOAM
-                    </p>
-
-                    <a href="#" class="project-link" data-en="View Results" data-fa="مشاهده نتایج">View Results</a>
+            <article class="project-card reveal">
+                <div class="project-icon"><i class="fas fa-code"></i></div>
+                <h3 data-fa="محاسبات علمی و برنامه‌نویسی"
+                    data-en="Scientific Computing and Programming">محاسبات علمی و برنامه‌نویسی</h3>
+                <p data-fa="استفاده از زبان‌های برنامه‌نویسی و روش‌های عددی برای حل مسائل مهندسی و توسعه ابزارهای محاسباتی."
+                   data-en="Using programming languages and numerical methods to solve engineering problems and develop computational tools.">
+                    استفاده از زبان‌های برنامه‌نویسی و روش‌های عددی برای حل مسائل مهندسی و توسعه ابزارهای محاسباتی.
+                </p>
+                <div class="project-tags">
+                    <span>Python</span>
+                    <span>Fortran</span>
+                    <span>Numerical Methods</span>
                 </div>
             </article>
 
@@ -932,95 +979,64 @@ footer {
     </div>
 </section>
 
-<section class="section" id="skills">
+<!-- Skills -->
+<section id="skills">
     <div class="container">
         <div class="section-heading reveal">
-            <h2 data-en="Software & Technical Skills" data-fa="نرم‌افزارها و مهارت‌های فنی">Software & Technical Skills</h2>
-            <p data-en="Tools and technologies" data-fa="ابزارها و فناوری‌ها">Tools and technologies</p>
+            <h2 data-fa="نرم‌افزارها و <span>مهارت‌های فنی</span>"
+                data-en="Software & <span>Technical Skills</span>">
+                نرم‌افزارها و <span>مهارت‌های فنی</span>
+            </h2>
+            <p data-fa="ابزارهای مهندسی، شبیه‌سازی و محاسبات علمی"
+               data-en="Engineering, simulation, and scientific computing tools">
+                ابزارهای مهندسی، شبیه‌سازی و محاسبات علمی
+            </p>
+            <div class="top-line"></div>
         </div>
 
         <div class="skills-grid">
 
-            <div class="skill-item reveal">
-                <i class="fas fa-chart-line"></i>
-                <h3>ANSYS Fluent</h3>
-            </div>
-
-            <div class="skill-item reveal">
-                <i class="fas fa-cubes"></i>
-                <h3>ANSYS CFX</h3>
-            </div>
-
-            <div class="skill-item reveal">
-                <i class="fas fa-water"></i>
-                <h3>OpenFOAM</h3>
-            </div>
-
-            <div class="skill-item reveal">
-                <i class="fas fa-square-root-variable"></i>
-                <h3>MATLAB</h3>
-            </div>
-
-            <div class="skill-item reveal">
-                <i class="fab fa-python"></i>
-                <h3>Python</h3>
-            </div>
-
-            <div class="skill-item reveal">
-                <i class="fas fa-drafting-compass"></i>
-                <h3>SolidWorks</h3>
-            </div>
-
-            <div class="skill-item reveal">
-                <i class="fas fa-ruler-combined"></i>
-                <h3>AutoCAD</h3>
-            </div>
-
-            <div class="skill-item reveal">
-                <i class="fas fa-chart-area"></i>
-                <h3>ParaView</h3>
-            </div>
+            <div class="skill-item reveal"><i class="fas fa-water"></i><span>ANSYS Fluent</span></div>
+            <div class="skill-item reveal"><i class="fas fa-wind"></i><span>ANSYS CFX</span></div>
+            <div class="skill-item reveal"><i class="fas fa-cubes"></i><span>OpenFOAM</span></div>
+            <div class="skill-item reveal"><i class="fas fa-atom"></i><span>COMSOL Multiphysics</span></div>
+            <div class="skill-item reveal"><i class="fas fa-draw-polygon"></i><span>GAMBIT</span></div>
+            <div class="skill-item reveal"><i class="fas fa-cube"></i><span>CATIA V5</span></div>
+            <div class="skill-item reveal"><i class="fas fa-chart-line"></i><span>TECPLOT</span></div>
+            <div class="skill-item reveal"><i class="fas fa-laptop-code"></i><span>Visual Studio</span></div>
+            <div class="skill-item reveal"><i class="fab fa-python"></i><span>Python</span></div>
+            <div class="skill-item reveal"><i class="fas fa-code"></i><span>Fortran</span></div>
 
         </div>
     </div>
 </section>
 
-<section class="section" id="education">
+<!-- Education -->
+<section id="education">
     <div class="container">
         <div class="section-heading reveal">
-            <h2 data-en="Education & Research" data-fa="تحصیلات و پژوهش">Education & Research</h2>
-            <p data-en="Academic background and research interests" data-fa="سوابق تحصیلی و زمینه‌های پژوهشی">Academic background and research interests</p>
+            <h2 data-fa="سوابق <span>تحصیلی</span>"
+                data-en="Educational <span>Background</span>">
+                سوابق <span>تحصیلی</span>
+            </h2>
+            <p data-fa="مسیر تحصیلی و دانشگاهی"
+               data-en="Academic background">
+                مسیر تحصیلی و دانشگاهی
+            </p>
+            <div class="top-line"></div>
         </div>
 
-        <div class="education-list">
+        <div class="timeline">
 
-            <div class="education-item reveal">
-                <h3 data-en="M.Sc. in Mechanical Engineering"
-                    data-fa="کارشناسی ارشد مهندسی مکانیک">
-                    M.Sc. in Mechanical Engineering
-                </h3>
-                <p data-en="Shiraz University of Technology | Mechanical Engineering"
-                   data-fa="دانشگاه صنعتی شیراز | مهندسی مکانیک">
-                    Shiraz University of Technology | Mechanical Engineering
-                </p>
-            </div>
-
-            <div class="education-item reveal">
-                <h3 data-en="B.Sc. in Mechanical Engineering"
-                    data-fa="کارشناسی مهندسی مکانیک">
-                    B.Sc. in Mechanical Engineering
-                </h3>
-                <p data-en="Fasa University"
-                   data-fa="دانشگاه فسا">
-                    Fasa University
-                </p>
-            </div>
-
-            <div class="research-box reveal">
-                <h3 data-en="Research Interests" data-fa="علایق پژوهشی">Research Interests</h3>
-                <p data-en="Turbulence Modeling • High-Fidelity CFD • Aerodynamics • Gas Dynamics • Heat Transfer"
-                   data-fa="مدل‌سازی آشفتگی • دینامیک سیالات محاسباتی با دقت بالا • آیرودینامیک • دینامیک گازها • انتقال حرارت">
-                    Turbulence Modeling • High-Fidelity CFD • Aerodynamics • Gas Dynamics • Heat Transfer
+            <div class="timeline-item reveal">
+                <span class="timeline-date"
+                      data-fa="تحصیلات دانشگاهی"
+                      data-en="University Education">تحصیلات دانشگاهی</span>
+                <h3 data-fa="مهندسی مکانیک"
+                    data-en="Mechanical Engineering">مهندسی مکانیک</h3>
+                <p data-fa="اطلاعات دانشگاه، مقطع تحصیلی و سال فارغ‌التحصیلی را در این قسمت وارد کنید."
+                   data-en="Add your university, degree, and graduation year here.">
+                    اطلاعات دانشگاه، مقطع تحصیلی و سال فارغ‌التحصیلی را در این قسمت وارد کنید.
                 </p>
             </div>
 
@@ -1028,39 +1044,53 @@ footer {
     </div>
 </section>
 
-<section class="section" id="contact">
+<!-- Contact -->
+<section id="contact">
     <div class="container">
         <div class="section-heading reveal">
-            <h2 data-en="Get In Touch" data-fa="ارتباط با من">Get In Touch</h2>
-            <p data-en="Feel free to contact me" data-fa="برای ارتباط با من از راه‌های زیر استفاده کنید">Feel free to contact me</p>
+            <h2 data-fa="ارتباط با <span>من</span>"
+                data-en="Get in <span>Touch</span>">
+                ارتباط با <span>من</span>
+            </h2>
+            <p data-fa="برای ارتباط کاری، علمی و تبادل نظر می‌توانید از راه‌های زیر استفاده کنید."
+               data-en="Feel free to contact me for professional collaboration, academic discussions, or networking.">
+                برای ارتباط کاری، علمی و تبادل نظر می‌توانید از راه‌های زیر استفاده کنید.
+            </p>
+            <div class="top-line"></div>
         </div>
 
-        <div class="contact-grid">
+        <div class="contact-card reveal">
+            <p data-fa="از طریق راه‌های ارتباطی زیر با من در تماس باشید."
+               data-en="You can reach me through the following channels.">
+                از طریق راه‌های ارتباطی زیر با من در تماس باشید.
+            </p>
 
-            <div class="contact-card reveal">
-                <i class="fab fa-github"></i>
-                <h3>GitHub</h3>
-                <a href="https://github.com/RezaForoozani97" target="_blank" rel="noopener noreferrer">
-                    github.com/RezaForoozani97
-                </a>
-            </div>
+            <div class="contact-links">
 
-            <div class="contact-card reveal">
-                <i class="fas fa-envelope"></i>
-                <h3>Email</h3>
                 <a href="mailto:rezaforoozani97@gmail.com">
-                    rezaforoozani97@gmail.com
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
                 </a>
-            </div>
 
-            <div class="contact-card reveal">
-                <i class="fab fa-linkedin"></i>
-                <h3>LinkedIn</h3>
-                <a href="https://linkedin.com/in/rezaforoozani" target="_blank" rel="noopener noreferrer">
-                    linkedin.com/in/rezaforoozani
+                <a href="https://github.com/RezaForoozani97"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
                 </a>
-            </div>
 
+                <a href="https://www.instagram.com/your_username/"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+
+                <a href="https://t.me/your_username"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-telegram"></i>
+                    <span>Telegram</span>
+                </a>
+
+            </div>
         </div>
     </div>
 </section>
@@ -1068,172 +1098,100 @@ footer {
 </main>
 
 <footer>
-    <p data-en="© 2027 Reza Foroozani. All rights reserved."
-       data-fa="© ۱۴۰۵ رضا فروزانی. تمامی حقوق محفوظ است.">
-        © 2027 Reza Foroozani. All rights reserved.
-    </p>
+    <div class="container">
+        <p>
+            © <span id="year"></span>
+            <span data-fa="تمامی حقوق محفوظ است."
+                  data-en="All rights reserved.">تمامی حقوق محفوظ است.</span>
+            | Reza Foroozani
+        </p>
+    </div>
 </footer>
 
 <script>
-// ======================================
-// LANGUAGE SWITCH
-// ======================================
+// Language switch
+const langBtn = document.getElementById('langBtn');
+let currentLang = 'fa';
 
-function updateLanguage(lang) {
+function setLanguage(lang) {
+    currentLang = lang;
+
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
-    document.body.classList.toggle('fa', lang === 'fa');
+    document.body.classList.toggle('en', lang === 'en');
 
-    document.querySelectorAll('[data-en][data-fa]').forEach(element => {
-        element.textContent = element.getAttribute(`data-${lang}`);
+    document.querySelectorAll('[data-fa][data-en]').forEach(element => {
+        element.innerHTML = element.getAttribute(`data-${lang}`);
     });
 
-    document.querySelectorAll('.lang-btn').forEach(button => {
-        const active = button.dataset.lang === lang;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
-    });
+    langBtn.textContent = lang === 'fa' ? 'EN' : 'FA';
 
-    localStorage.setItem('portfolio-language', lang);
+    document.getElementById('menuBtn').setAttribute(
+        'aria-label',
+        lang === 'fa' ? 'منو' : 'Menu'
+    );
+
+    try {
+        localStorage.setItem('portfolio-language', lang);
+    } catch (error) {
+        // Language switching still works if storage is unavailable.
+    }
 }
 
-document.querySelectorAll('.lang-btn').forEach(button => {
-    button.addEventListener('click', () => {
-        updateLanguage(button.dataset.lang);
-    });
+langBtn.addEventListener('click', () => {
+    setLanguage(currentLang === 'fa' ? 'en' : 'fa');
 });
 
-// Restore selected language
-const savedLanguage = localStorage.getItem('portfolio-language');
-updateLanguage(savedLanguage === 'fa' ? 'fa' : 'en');
-
-
-// ======================================
-// MOBILE NAVIGATION
-// ======================================
-
-const menuToggle = document.getElementById('menu-toggle');
-const navLinks = document.getElementById('nav-links');
-
-function closeMenu() {
-    navLinks.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+// Restore language
+try {
+    const savedLanguage = localStorage.getItem('portfolio-language');
+    if (savedLanguage === 'en' || savedLanguage === 'fa') {
+        setLanguage(savedLanguage);
+    }
+} catch (error) {
+    setLanguage('fa');
 }
 
-menuToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
 
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.innerHTML = isOpen
-        ? '<i class="fas fa-xmark"></i>'
-        : '<i class="fas fa-bars"></i>';
+menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+
+    const icon = menuBtn.querySelector('i');
+    icon.classList.toggle('fa-bars');
+    icon.classList.toggle('fa-xmark');
 });
 
 document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+
+        const icon = menuBtn.querySelector('i');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+    });
 });
 
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
-});
-
-
-// ======================================
-// SCROLL REVEAL
-// ======================================
-
-const revealObserver = new IntersectionObserver((entries, observer) => {
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
             observer.unobserve(entry.target);
         }
     });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach(element => {
-    revealObserver.observe(element);
+}, {
+    threshold: 0.12
 });
 
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
 
-// ======================================
-// CFD-INSPIRED CANVAS ANIMATION
-// ======================================
-
-const canvas = document.getElementById('hero-canvas');
-const ctx = canvas.getContext('2d');
-
-let particles = [];
-let animationFrame;
-let canvasWidth = 0;
-let canvasHeight = 0;
-
-function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvasWidth = window.innerWidth;
-    canvasHeight = window.innerHeight;
-
-    canvas.width = canvasWidth * ratio;
-    canvas.height = canvasHeight * ratio;
-
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const count = window.innerWidth < 600 ? 35 : 75;
-
-    particles = Array.from({ length: count }, () => ({
-        x: Math.random() * canvasWidth,
-        y: Math.random() * canvasHeight,
-        vx: (Math.random() - .5) * .45,
-        vy: (Math.random() - .5) * .45,
-        radius: Math.random() * 1.8 + .6
-    }));
-}
-
-function drawParticles() {
-    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-
-    particles.forEach((particle, index) => {
-        particle.x += particle.vx;
-        particle.y += particle.vy;
-
-        if (particle.x < 0 || particle.x > canvasWidth) particle.vx *= -1;
-        if (particle.y < 0 || particle.y > canvasHeight) particle.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0,212,255,.65)';
-        ctx.fill();
-
-        for (let j = index + 1; j < particles.length; j++) {
-            const other = particles[j];
-            const dx = particle.x - other.x;
-            const dy = particle.y - other.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            if (distance < 110) {
-                ctx.beginPath();
-                ctx.moveTo(particle.x, particle.y);
-                ctx.lineTo(other.x, other.y);
-                ctx.strokeStyle = `rgba(0,212,255,${.12 * (1 - distance / 110)})`;
-                ctx.lineWidth = .7;
-                ctx.stroke();
-            }
-        }
-    });
-
-    animationFrame = requestAnimationFrame(drawParticles);
-}
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-if (!reducedMotion.matches) {
-    resizeCanvas();
-    drawParticles();
-
-    window.addEventListener('resize', resizeCanvas);
-}
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
 </body>
