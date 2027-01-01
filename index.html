@@ -1,1187 +1,1240 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Reza Foroozani | Mechanical Engineer | CFD & Thermal-Fluid Sciences">
-    <meta name="keywords" content="Reza Foroozani, Mechanical Engineer, CFD, Computational Fluid Dynamics, Thermal-Fluid Sciences, Heat Transfer, OpenFOAM, ANSYS, Fluid Mechanics">
-    <meta name="author" content="Reza Foroozani">
-    <title>Reza Foroozani | Mechanical Engineer | CFD & Thermal-Fluid Sciences</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        :root {
-            --navy: #0a1428;
-            --deep-blue: #1a2639;
-            --electric-blue: #00d4ff;
-            --cyan: #00f0ff;
-            --white: #f0f4f8;
-            --gray: #a0b0c0;
-            --glass: rgba(255,255,255,0.06);
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: var(--navy);
-            color: var(--white);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
- .hero-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Reza Foroozani | Mechanical Engineer | CFD & Thermal-Fluid Sciences">
+<meta name="author" content="Reza Foroozani">
+<meta name="theme-color" content="#0a1428">
+<title>Reza Foroozani | Mechanical Engineer & CFD</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+    --navy:#07111f;
+    --deep:#0d1b2d;
+    --card:#12243a;
+    --cyan:#00d4ff;
+    --cyan2:#00f0ff;
+    --white:#f2f6fc;
+    --muted:#a7b6c8;
+    --border:rgba(255,255,255,.09);
+    --glass:rgba(255,255,255,.045);
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+
+body {
+    background:var(--navy);
+    color:var(--white);
+    font-family:'Inter','Vazirmatn',sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+}
+
+body.fa {
+    font-family:'Vazirmatn',sans-serif;
+}
+
+a { color:inherit; }
+
+button { font:inherit; }
+
+.container {
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+header {
+    position:fixed;
+    inset:0 0 auto;
+    z-index:1000;
+    background:rgba(7,17,31,.82);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(18px);
+}
+
+.nav-container {
+    width:min(1250px,94%);
+    min-height:76px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.logo {
+    color:var(--cyan);
+    font-size:1.25rem;
+    font-weight:800;
+    text-decoration:none;
+    white-space:nowrap;
+}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links a {
+    color:var(--muted);
+    font-size:.91rem;
+    text-decoration:none;
+    transition:.25s;
+}
+
+.nav-links a:hover { color:var(--cyan); }
+
+.nav-actions {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.lang-switch {
+    display:flex;
+    gap:3px;
+    padding:4px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    background:var(--glass);
+}
+
+.lang-btn {
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:6px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.lang-btn.active {
+    background:var(--cyan);
+    color:var(--navy);
+}
+
+.menu-toggle {
+    display:none;
+    color:white;
+    border:0;
+    background:none;
+    font-size:1.5rem;
+    cursor:pointer;
+}
+
+.hero {
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    padding:130px 20px 80px;
+    background:
+        radial-gradient(ellipse at 50% 35%,rgba(0,212,255,.13),transparent 55%),
+        linear-gradient(145deg,#07111f,#0b1d32 55%,#07111f);
+}
+
+#hero-canvas {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:.55;
+    pointer-events:none;
+}
+
+.hero-content {
+    position:relative;
+    z-index:2;
+    max-width:900px;
+}
+
+.hero-tag {
+    display:inline-block;
+    padding:8px 18px;
+    border:1px solid rgba(0,212,255,.35);
+    border-radius:30px;
+    color:var(--cyan);
+    background:rgba(0,212,255,.06);
+    font-size:.85rem;
+    margin-bottom:25px;
+}
+
+.hero h1 {
+    font-size:clamp(3rem,8vw,6.5rem);
+    line-height:1.15;
+    font-weight:800;
+    letter-spacing:-3px;
+    background:linear-gradient(100deg,#fff,var(--cyan));
+    color:transparent;
+    background-clip:text;
+    -webkit-background-clip:text;
+    margin-bottom:20px;
+}
+
+.hero-subtitle {
+    color:var(--white);
+    font-size:clamp(1.1rem,3vw,1.6rem);
+    margin-bottom:12px;
+}
+
+.hero-description {
+    color:var(--muted);
+    font-size:1rem;
+    max-width:700px;
+    margin:0 auto 35px;
 }
 
 .hero-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
 }
 
-.scroll-indicator {
-    position: static !important;
-    width: 100%;
-    margin-top: 35px;
-    text-align: center;
-}       
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--electric-blue);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .logo span {
-            color: var(--cyan);
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-        
-        .nav-links a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-        
-        .nav-links a:hover {
-            color: var(--electric-blue);
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background: var(--electric-blue);
-            transition: width 0.3s ease;
-        }
-        
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        
-        .lang-switch {
-            display: flex;
-            background: var(--glass);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 30px;
-            padding: 4px;
-            cursor: pointer;
-        }
-        
-        .lang-btn {
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        
-        .lang-btn.en {
-            background: transparent;
-        }
-        
-        .lang-btn.fa {
-            background: var(--electric-blue);
-            color: var(--navy);
-        }
-        
-        .hero {
-            height: 100vh;
-            min-height: 800px;
-            background: linear-gradient(180deg, rgba(10,20,40,0.85), rgba(10,20,40,0.95)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden;
-        }
-        
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 50% 30%, rgba(0,212,255,0.15), transparent 70%);
-            animation: pulse 8s infinite alternate ease-in-out;
-        }
-        
-        @keyframes pulse {
-            0% { opacity: 0.6; }
-            100% { opacity: 1; }
-        }
-        
-        .hero-content {
-            max-width: 1100px;
-            padding: 0 2rem;
-            z-index: 2;
-        }
-        
-        .hero-content h1 {
-            font-size: clamp(3rem, 8vw, 7rem);
-            font-weight: 800;
-            line-height: 1.05;
-            margin-bottom: 1rem;
-            background: linear-gradient(90deg, #fff, var(--electric-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .hero-content p {
-            font-size: 1.6rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.95;
-        }
-        
-        .hero-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: none;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(90deg, var(--electric-blue), var(--cyan));
-            color: var(--navy);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.4);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid var(--electric-blue);
-        }
-        
-        .btn-secondary:hover {
-            background: var(--electric-blue);
-            color: var(--navy);
-        }
-        
-        .hero-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            opacity: 0.15;
-        }
-        
-        .section {
-            padding: 100px 0;
-            scroll-margin-top: 80px;
-        }
-        
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        
-        .section-title {
-            font-size: 3rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 4rem;
-            background: linear-gradient(90deg, var(--electric-blue), var(--cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .about {
-            background: var(--deep-blue);
-        }
-        
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        
-        .about-text {
-            font-size: 1.25rem;
-            line-height: 1.8;
-            opacity: 0.9;
-        }
-        
-        .about-text p {
-            margin-bottom: 1.5rem;
-        }
-        
-        .expertise-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.8rem;
-        }
-        
-        .expertise-card {
-            background: var(--glass);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 24px;
-            padding: 2.2rem 1.8rem;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .expertise-card:hover {
-            transform: translateY(-12px);
-            border-color: var(--electric-blue);
-            box-shadow: 0 25px 50px -12px rgba(0, 212, 255, 0.25);
-        }
-        
-        .expertise-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-            color: var(--electric-blue);
-        }
-        
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 2rem;
-        }
-        
-        .project-card {
-            background: var(--glass);
-            border-radius: 24px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            position: relative;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 30px 60px -15px rgba(0, 212, 255, 0.3);
-        }
-        
-        .project-image {
-            height: 240px;
-            background: linear-gradient(45deg, #1a2639, #0a1428);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-            opacity: 0.3;
-            position: relative;
-        }
-        
-        .project-image::after {
-            content: 'CFD SIM';
-            position: absolute;
-            font-size: 1.1rem;
-            letter-spacing: 4px;
-            opacity: 0.15;
-            font-weight: 700;
-            animation: scan 4s linear infinite;
-        }
-        
-        @keyframes scan {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(300%); }
-        }
-        
-        .project-info {
-            padding: 2rem;
-        }
-        
-        .project-info h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .btn-demo {
-            display: inline-block;
-            margin-top: 1.5rem;
-            padding: 12px 28px;
-            background: var(--electric-blue);
-            color: var(--navy);
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.2rem;
-        }
-        
-        .skill-item {
-            background: var(--glass);
-            padding: 1.5rem 2rem;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-        
-        .skill-item:hover {
-            transform: scale(1.05);
-            border-color: var(--electric-blue);
-        }
-        
-        .skill-item i {
-            font-size: 3rem;
-            color: var(--electric-blue);
-            margin-bottom: 1rem;
-        }
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:13px 25px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+    border:1px solid var(--cyan);
+}
 
-.education-section {
-    padding: 40px 20px;
-    max-width: 1000px;
-    margin: 0 auto;
+.btn-primary {
+    color:var(--navy);
+    background:var(--cyan);
+}
+
+.btn-secondary {
+    color:var(--white);
+    background:transparent;
+}
+
+.btn:hover {
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(0,212,255,.2);
+}
+
+.scroll-note {
+    margin-top:65px;
+    color:var(--muted);
+    font-size:.8rem;
+    letter-spacing:3px;
+}
+
+.section {
+    padding:100px 0;
+}
+
+.section:nth-of-type(even) {
+    background:var(--deep);
+}
+
+.section-heading {
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.section-heading h2 {
+    font-size:clamp(2rem,5vw,2.8rem);
+    color:var(--cyan);
+    margin-bottom:12px;
+}
+
+.section-heading p {
+    color:var(--muted);
+}
+
+.about-grid {
+    display:grid;
+    grid-template-columns:1.5fr .8fr;
+    gap:65px;
+    align-items:center;
+}
+
+.about-text p {
+    color:#c1ccda;
+    margin-bottom:20px;
+    font-size:1.05rem;
+}
+
+.profile-frame {
+    max-width:310px;
+    margin:auto;
+    padding:8px;
+    border:1px solid rgba(0,212,255,.4);
+    border-radius:25px;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+.profile-frame img {
+    display:block;
+    width:100%;
+    border-radius:19px;
+    object-fit:cover;
+}
+
+.expertise-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.expertise-card {
+    padding:28px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:18px;
+    transition:.3s;
+}
+
+.expertise-card:hover {
+    transform:translateY(-7px);
+    border-color:var(--cyan);
+    background:rgba(0,212,255,.06);
+}
+
+.expertise-card i {
+    color:var(--cyan);
+    font-size:1.8rem;
+    margin-bottom:18px;
+}
+
+.expertise-card h3 {
+    font-size:1.15rem;
+    margin-bottom:12px;
+}
+
+.expertise-card p {
+    color:var(--muted);
+    font-size:.93rem;
+}
+
+.project-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.project-card {
+    display:flex;
+    flex-direction:column;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.project-card:hover {
+    transform:translateY(-7px);
+    border-color:rgba(0,212,255,.5);
+}
+
+.project-image {
+    height:190px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#173c5e,#0a1729);
+}
+
+.project-image i {
+    font-size:4rem;
+    color:var(--cyan);
+    opacity:.8;
+}
+
+.project-image span {
+    position:absolute;
+    bottom:12px;
+    right:15px;
+    color:rgba(255,255,255,.5);
+    font-size:.7rem;
+    letter-spacing:3px;
+}
+
+.project-info {
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+}
+
+.project-info h3 {
+    font-size:1.15rem;
+    margin-bottom:12px;
+    line-height:1.5;
+}
+
+.project-info p {
+    color:var(--muted);
+    font-size:.9rem;
+    margin-bottom:12px;
+}
+
+.project-meta {
+    font-size:.85rem!important;
+    color:#d2deea!important;
+}
+
+.project-link {
+    display:inline-block;
+    align-self:flex-start;
+    margin-top:auto;
+    padding:9px 18px;
+    background:rgba(0,212,255,.12);
+    color:var(--cyan);
+    border:1px solid rgba(0,212,255,.3);
+    border-radius:25px;
+    text-decoration:none;
+    font-size:.85rem;
+    font-weight:700;
+}
+
+.skills-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+}
+
+.skill-item {
+    padding:25px 15px;
+    text-align:center;
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:15px;
+    transition:.3s;
+}
+
+.skill-item:hover {
+    border-color:var(--cyan);
+    transform:translateY(-5px);
+}
+
+.skill-item i {
+    display:block;
+    color:var(--cyan);
+    font-size:2.2rem;
+    margin-bottom:12px;
+}
+
+.skill-item h3 {
+    font-size:1rem;
+}
+
+.education-list {
+    max-width:850px;
+    margin:auto;
 }
 
 .education-item {
-    margin-bottom: 30px;
-    padding: 20px;
-    border-left: 3px solid var(--electric-blue);
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 8px;
+    padding:25px 30px;
+    margin-bottom:18px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-left:3px solid var(--cyan);
+    border-radius:12px;
+}
+
+[dir="rtl"] .education-item {
+    border-left:1px solid var(--border);
+    border-right:3px solid var(--cyan);
 }
 
 .education-item h3 {
-    color: var(--white);
-    margin-bottom: 10px;
-    font-size: 1.2rem;
+    margin-bottom:8px;
 }
 
 .education-item p {
-    color: var(--gray);
-    line-height: 1.8;
+    color:var(--muted);
 }
 
-.research-interests {
-    margin-top: 40px;
+.research-box {
+    margin-top:35px;
+    padding:28px;
+    border-radius:16px;
+    background:rgba(0,212,255,.05);
+    border:1px solid rgba(0,212,255,.2);
 }
 
-.research-interests h2 {
-    margin-bottom: 20px;
-    color: var(--white);
+.research-box h3 {
+    color:var(--cyan);
+    margin-bottom:12px;
 }
 
-.research-interests p {
-    color: var(--gray);
-    line-height: 2;
+.research-box p {
+    color:var(--muted);
 }
-        
-        .education-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-        
-        .edu-item {
-            background: var(--glass);
-            padding: 2rem;
-            border-radius: 20px;
-        }
-        
-        .contact-section {
-            background: var(--deep-blue);
-        }
-        
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .contact-card {
-            background: rgba(255,255,255,0.04);
-            padding: 2rem;
-            border-radius: 24px;
-            text-align: center;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-        
-        .contact-card i {
-            font-size: 3rem;
-            color: var(--electric-blue);
-            margin-bottom: 1rem;
-        }
-        
-        .footer {
-            background: #050a1a;
-            padding: 3rem 0;
-            text-align: center;
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-        
-        .section-header {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-        
-        .section-header::before {
-            content: '';
-            height: 3px;
-            width: 60px;
-            background: var(--electric-blue);
-        }
-        
-        /* Mobile */
-        @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 80px);
-                background: var(--navy);
-                flex-direction: column;
-                align-items: center;
-                padding-top: 3rem;
-                transition: left 0.4s ease;
-                z-index: 999;
-            }
-            
-            .nav-links.active {
-                left: 0;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            .about-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-        }
-        
-        .cursor-glow {
-            position: fixed;
-            width: 30px;
-            height: 30px;
-            background: radial-gradient(circle, rgba(0,212,255,0.3), transparent);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            mix-blend-mode: screen;
-            transition: transform 0.1s ease;
-        }
-    </style>
+
+.contact-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.contact-card {
+    text-align:center;
+    padding:30px 18px;
+    border:1px solid var(--border);
+    background:var(--glass);
+    border-radius:17px;
+    transition:.3s;
+}
+
+.contact-card:hover {
+    border-color:var(--cyan);
+    transform:translateY(-5px);
+}
+
+.contact-card i {
+    color:var(--cyan);
+    font-size:2.4rem;
+    margin-bottom:15px;
+}
+
+.contact-card h3 {
+    margin-bottom:10px;
+}
+
+.contact-card a {
+    color:var(--muted);
+    text-decoration:none;
+    overflow-wrap:anywhere;
+    font-size:.9rem;
+}
+
+.contact-card a:hover { color:var(--cyan); }
+
+footer {
+    padding:30px 15px;
+    text-align:center;
+    color:var(--muted);
+    background:#040a13;
+    font-size:.85rem;
+}
+
+.reveal {
+    opacity:0;
+    transform:translateY(25px);
+    transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+[dir="rtl"] .hero h1 {
+    letter-spacing:0;
+}
+
+[dir="rtl"] .hero-description,
+[dir="rtl"] .about-text,
+[dir="rtl"] .project-info,
+[dir="rtl"] .education-list,
+[dir="rtl"] .research-box {
+    text-align:right;
+}
+
+[dir="rtl"] .hero-buttons {
+    direction:rtl;
+}
+
+@media(max-width:950px) {
+    .nav-links {
+        gap:13px;
+    }
+
+    .nav-links a { font-size:.8rem; }
+
+    .expertise-grid,
+    .project-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:760px) {
+    .nav-container { min-height:68px; }
+
+    .menu-toggle { display:block; }
+
+    .nav-links {
+        position:fixed;
+        top:68px;
+        left:0;
+        right:0;
+        height:calc(100vh - 68px);
+        padding:35px 20px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:25px;
+        background:rgba(7,17,31,.98);
+        transform:translateX(-100%);
+        transition:transform .3s ease;
+    }
+
+    [dir="rtl"] .nav-links {
+        transform:translateX(100%);
+    }
+
+    .nav-links.open {
+        transform:translateX(0);
+    }
+
+    .nav-links a { font-size:1.05rem; }
+
+    .about-grid {
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .about-text { order:2; }
+    .profile-frame { order:1; max-width:240px; }
+
+    .expertise-grid,
+    .project-grid,
+    .contact-grid {
+        grid-template-columns:1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .section { padding:75px 0; }
+
+    .hero h1 { letter-spacing:-1px; }
+
+    .hero-buttons {
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .hero-buttons .btn {
+        width:min(280px,100%);
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior:auto!important;
+        animation:none!important;
+        transition:none!important;
+    }
+
+    .reveal {
+        opacity:1;
+        transform:none;
+    }
+}
+</style>
 </head>
+
 <body>
-    <!-- HEADER -->
-    <header>
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <i class="fas fa-atom"></i> Reza Foroozani
-            </a>
-            
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#expertise">Expertise</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            
-            <div class="lang-switch" id="lang-switch">
-                <div class="lang-btn en active" data-lang="en">EN</div>
-                <div class="lang-btn fa" data-lang="fa">FA</div>
+
+<header>
+    <nav class="nav-container">
+        <a href="#home" class="logo">
+            <i class="fas fa-atom"></i> Reza Foroozani
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home" data-en="Home" data-fa="خانه">Home</a></li>
+            <li><a href="#about" data-en="About" data-fa="درباره من">About</a></li>
+            <li><a href="#expertise" data-en="Expertise" data-fa="تخصص‌ها">Expertise</a></li>
+            <li><a href="#projects" data-en="Projects" data-fa="پروژه‌ها">Projects</a></li>
+            <li><a href="#skills" data-en="Skills" data-fa="مهارت‌ها">Skills</a></li>
+            <li><a href="#education" data-en="Education" data-fa="تحصیلات">Education</a></li>
+            <li><a href="#contact" data-en="Contact" data-fa="تماس">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="fa">FA</button>
             </div>
-            
-            <button class="menu-toggle" id="menu-toggle" style="background:none;border:none;color:white;font-size:1.8rem;cursor:pointer;">
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
-    </header>
+    </nav>
+</header>
 
-    <!-- HERO -->
-    <section id="home" class="hero">
-        <canvas id="hero-canvas" class="hero-canvas"></canvas>
-        <div class="hero-content">
-            <h1 data-en="Reza Foroozani" data-fa="رضا فروزانی">Reza Foroozani</h1>
-            <p data-en="Mechanical Engineer | CFD &amp; Thermal-Fluid Sciences" data-fa="مهندس مکانیک | CFD و علوم حرارتی-سیال">
-                Mechanical Engineer | CFD &amp; Thermal-Fluid Sciences
-            </p>
-            <p data-en='"Understanding Fluid Flow and Heat Transfer Through Computational Simulation."' data-fa='"درک جریان سیال و انتقال حرارت از طریق شبیه‌سازی کامپیوتری"'>
-                "Understanding Fluid Flow and Heat Transfer Through Computational Simulation."
-            </p>
-            
-<div class="hero-buttons">
-    <a href="#projects" class="btn btn-primary" data-en="Explore Projects" data-fa="مشاهده پروژه‌ها">
-        <i class="fas fa-rocket"></i> Explore Projects
-    </a>
-    <a href="https://github.com/RezaForoozani97" target="_blank" class="btn btn-secondary" data-en="View GitHub" data-fa="مشاهده گیت‌هاب">
-        <i class="fab fa-github"></i> View GitHub
-    </a>
-    <a href="#contact" class="btn btn-secondary" data-en="Contact me" data-fa="تماس با من">
-        <i class="fas fa-envelope"></i> Contact me
-    </a>
-</div>
-</div>
-            
-            <div style="margin-top: 4rem; opacity: 0.8; font-size: 1rem; letter-spacing: 3px;">
-                <i class="fas fa-mouse"></i> SCROLL FOR MORE
-            </div>
+<main>
+
+<section class="hero" id="home">
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="hero-content">
+        <div class="hero-tag" data-en="MECHANICAL ENGINEERING PORTFOLIO" data-fa="وب‌سایت تخصصی مهندسی مکانیک">
+            MECHANICAL ENGINEERING PORTFOLIO
         </div>
-    </section>
 
-<!-- ABOUT -->
-    <section id="about" class="section about">
-        <div class="container">
-            <div class="section-header">
-                <span data-en="About Me" data-fa="درباره من">About Me</span>
-            </div>
-            <div class="about-content">
-                <!-- متن -->
-                <div class="about-text" id="about-text">
-                    <p data-en="I am a passionate Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and Thermal-Fluid Sciences. My work focuses on understanding complex fluid flows, heat transfer phenomena, and thermodynamic systems through advanced numerical simulation and scientific computing." data-fa="من یک مهندس مکانیک پرشور با تمرکز بر شبیه‌سازی عددی جریان سیال (CFD) و علوم حرارتی-سیال هستم. کارهایم شامل درک پدیده‌های جریان سیال پیچیده، انتقال حرارت و سیستم‌های ترمودینامیکی از طریق شبیه‌سازی عددی پیشرفته و محاسبات علمی می‌شود.">
-                        I am a passionate Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and Thermal-Fluid Sciences. My work focuses on understanding complex fluid flows, heat transfer phenomena, and thermodynamic systems through advanced numerical simulation and scientific computing.
-                    </p>
-                    <p data-en="Driven by a deep curiosity in the physics of nature and the power of mathematics to solve real-world engineering challenges, I continuously explore new methodologies in ANSYS, OpenFOAM, MATLAB, and Python-based simulations." data-fa="به دلیل کنجکاوی عمیق در فیزیک طبیعت و قدرت ریاضیات در حل چالش‌های مهندسی واقعی، من به طور مداوم روش‌های جدید در شبیه‌سازی‌های ANSYS، OpenFOAM، MATLAB و Python را بررسی می‌کنم.">
-                        Driven by a deep curiosity in the physics of nature and the power of mathematics to solve real-world engineering challenges, I continuously explore new methodologies in ANSYS, OpenFOAM, MATLAB, and Python-based simulations.
-                    </p>
-                </div>
-                
-                <!-- عکست کوچکتر -->
-                <div style="width: 100%; max-width: 280px; margin: 0 auto; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.6);">
-                    <img src="assets/40281.jpg" alt="Reza Foroozani" style="width: 100%; border-radius: 24px;">
-                </div>
-            </div>
-        </div>
-    </section>
+        <h1>Reza Foroozani</h1>
 
-    <!-- EXPERTISE -->
-    <section id="expertise" class="section" style="background: var(--navy);">
-        <div class="container">
-            <div class="section-header">
-                <span data-en="Technical Expertise" data-fa="تخصص‌های فنی">Technical Expertise</span>
-            </div>
-            <div class="expertise-grid">
-                <!-- Card 1 -->
-                <div class="expertise-card" data-en="Computational Fluid Dynamics" data-fa="حرکت سیال محاسباتی">
-                    <h3><i class="fas fa-wind"></i> Computational Fluid Dynamics</h3>
-                    <p data-en="Advanced simulation of incompressible and compressible flows using finite volume and finite element methods." data-fa="شبیه‌سازی پیشرفته جریان‌های تراکم‌پذیر و غیرفشرده با روش‌های حجمی محدود و عنصر محدود.">
-                        Advanced simulation of incompressible and compressible flows using finite volume and finite element methods.
-                    </p>
-                </div>
-                
-                <!-- Card 2 -->
-                <div class="expertise-card" data-en="Fluid Mechanics" data-fa="مکانیک سیال">
-                    <h3><i class="fas fa-droplet"></i> Fluid Mechanics</h3>
-                    <p data-en="Turbulence modeling, boundary layer theory, multiphase flows, and vortex dynamics." data-fa="مدل‌سازی آشفتگی، نظریه لایه مرزی، جریان‌های چندفازی و دینامیک گرداب.">
-                        Turbulence modeling, boundary layer theory, multiphase flows, and vortex dynamics.
-                    </p>
-                </div>
-                
-                <!-- Card 3 -->
-                <div class="expertise-card" data-en="Heat Transfer" data-fa="انتقال حرارت">
-                    <h3><i class="fas fa-temperature-half"></i> Heat Transfer</h3>
-                    <p data-en="Conjugate heat transfer, forced and natural convection, radiation modeling." data-fa="انتقال حرارت هم‌مشت، کنوکسیون اجباری و طبیعی، مدل‌سازی تشعشع.">
-                        Conjugate heat transfer, forced and natural convection, radiation modeling.
-                    </p>
-                </div>
-                
-                <!-- Card 4 -->
-                <div class="expertise-card" data-en="Thermodynamics" data-fa="ترمودینامیک">
-                    <h3><i class="fas fa-thermometer"></i> Thermodynamics</h3>
-                    <p data-en="Cycle analysis, second law efficiency, exergy analysis, and property evaluation." data-fa="تحلیل چرخه‌ها، کارایی قانون دوم، تحلیل اکسرژی و ارزیابی خواص.">
-                        Cycle analysis, second law efficiency, exergy analysis, and property evaluation.
-                    </p>
-                </div>
-                
-                <!-- Card 5 -->
-                <div class="expertise-card" data-en="Numerical Methods" data-fa="روش‌های عددی">
-                    <h3><i class="fas fa-cube"></i> Numerical Methods</h3>
-                    <p data-en="Finite difference, finite volume, finite element, and high-order schemes for PDEs." data-fa="تفاوت محدود، حجمی محدود، عنصر محدود و روش‌های مرتبه بالا برای معادلات دیفرانسیل جزئی.">
-                        Finite difference, finite volume, finite element, and high-order schemes for PDEs.
-                    </p>
-                </div>
-                
-                <!-- Card 6 -->
-                <div class="expertise-card" data-en="Scientific Computing" data-fa="محاسبات علمی">
-                    <h3><i class="fas fa-microchip"></i> Scientific Computing</h3>
-                    <p data-en="Parallel programming, GPU acceleration, and high-performance computing for large-scale simulations." data-fa="برنامه‌نویسی موازی، شتاب‌دهی GPU و محاسبات با عملکرد بالا برای شبیه‌سازی‌های مقیاس بزرگ.">
-                        Parallel programming, GPU acceleration, and high-performance computing for large-scale simulations.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-        <div class="container">
-            <div class="section-header">
-                <span data-en="Engineering Projects" data-fa="پروژه‌های مهندسی">Engineering Projects</span>
-            </div>
-            <div class="project-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #1e3a5f, #0f2138); font-size: 4.5rem;">
-                        <i class="fas fa-tachometer-alt"></i>
-                    </div>
-                    <div class="project-info">
-                        <h3 data-en="Channel Flow with Reynolds Stress Transport Model" data-fa="جریان کانال با مدل تنش‌های بازنمایی Reynolds">Channel Flow with Reynolds Stress Transport Model</h3>
-                        <p data-en="RANS turbulence modeling for fully developed channel flow at Re = 5000." data-fa="مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.">
-                            RANS turbulence modeling for fully developed channel flow at Re = 5000.
-                        </p>
-                        <p style="font-size: 0.95rem; opacity: 0.85; margin: 1rem 0;">Methodology: Finite volume discretization, k-ε realizable + Reynolds stress transport closure.</p>
-                        <p style="font-size: 0.95rem; opacity: 0.85;">Software: ANSYS Fluent, OpenFOAM</p>
-                        <a href="#" class="btn-demo" data-en="View Contour" data-fa="مشاهده کانتور">View Contour</a>
-                    </div>
-                </div>
-                
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #3a1e5f, #1f0f38); font-size: 4.5rem;">
-                        <i class="fas fa-cube"></i>
-                    </div>
-                    <div class="project-info">
-                        <h3 data-en="Conjugate Heat Transfer in Heat Exchanger" data-fa="انتقال حرارت هم‌مشت در مبدل حرارتی">Conjugate Heat Transfer in Heat Exchanger</h3>
-                        <p data-en="Steady-state conjugate HT analysis of shell-and-tube exchanger with turbulent flow." data-fa="تحلیل حالت پایدار HT هم‌مشت مبدل پوسته-کوله‌ای با جریان آشفته.">
-                            Steady-state conjugate HT analysis of shell-and-tube exchanger with turbulent flow.
-                        </p>
-                        <p style="font-size: 0.95rem; opacity: 0.85; margin: 1rem 0;">Methodology: Energy equation coupling, solid-fluid interface continuity.</p>
-                        <p style="font-size: 0.95rem; opacity: 0.85;">Software: ANSYS Fluent</p>
-                        <a href="#" class="btn-demo" data-en="View Temperature" data-fa="مشاهده دما">View Temperature</a>
-                    </div>
-                </div>
-                
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #1e5f3a, #0f381f); font-size: 4.5rem;">
-                        <i class="fas fa-stream"></i>
-                    </div>
-                    <div class="project-info">
-                        <h3 data-en="Vortex Street behind Cylinder" data-fa="رج به چرخه‌ای پشت استوانه">Vortex Street behind Cylinder</h3>
-                        <p data-en="LES simulation of laminar vortex shedding at Re = 1000." data-fa="شبیه‌سازی LES جریان جداکننده لایه‌ای در Re = 1000.">
-                            LES simulation of laminar vortex shedding at Re = 1000.
-                        </p>
-                        <p style="font-size: 0.95rem; opacity: 0.85; margin: 1rem 0;">Methodology: Dynamic Smagorinsky model, immersed boundary method.</p>
-                        <p style="font-size: 0.95rem; opacity: 0.85;">Software: OpenFOAM</p>
-                        <a href="#" class="btn-demo" data-en="View Streamlines" data-fa="مشاهده خطوط جریان">View Streamlines</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section" style="background: var(--navy);">
-        <div class="container">
-            <div class="section-header">
-                <span data-en="Software &amp; Technical Skills" data-fa="نرم‌افزارها و مهارت‌های فنی">Software &amp; Technical Skills</span>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-item">
-                    <i class="fab fa-ansys"></i>
-                    <h3>ANSYS Fluent</h3>
-                </div>
-                <div class="skill-item">
-                    <i class="fab fa-ansys"></i>
-                    <h3>ANSYS CFX</h3>
-                </div>
-                <div class="skill-item">
-                    <i class="fas fa-cubes"></i>
-                    <h3>OpenFOAM</h3>
-                </div>
-                <div class="skill-item">
-                    <i class="fas fa-code"></i>
-                    <h3>MATLAB</h3>
-                </div>
-                <div class="skill-item">
-                    <i class="fas fa-python"></i>
-                    <h3>Python</h3>
-                </div>
-                <div class="skill-item">
-                    <i class="fas fa-solid"></i>
-                    <h3>SolidWorks</h3>
-                </div>
-                <div class="skill-item">
-                    <i class="fas fa-drafting-compass"></i>
-                    <h3>AutoCAD</h3>
-                </div>
-                <div class="skill-item">
-                    <i class="fas fa-chart-bar"></i>
-                    <h3>ParaView</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- EDUCATION -->
-
-<section class="education-section" id="education">
-
-    <div class="section-title">
-        <h2 data-en="Education" data-fa="تحصیلات">Education</h2>
-    </div>
-
-    <div class="education-item">
-        <h3 data-en="M.Sc. in Mechanical Engineering"
-            data-fa="کارشناسی ارشد مهندسی مکانیک">
-            M.Sc. in Mechanical Engineering
-        </h3>
-        <p data-en="Shiraz University of Technology / Mechanical Engineering"
-           data-fa="دانشگاه صنعتی شیراز / مهندسی مکانیک">
-            Shiraz University of Technology / Mechanical Engineering
+        <p class="hero-subtitle"
+           data-en="Mechanical Engineer | CFD & Thermal-Fluid Sciences"
+           data-fa="مهندس مکانیک | دینامیک سیالات محاسباتی و علوم حرارتی-سیال">
+            Mechanical Engineer | CFD & Thermal-Fluid Sciences
         </p>
-    </div>
 
-    <div class="education-item">
-        <h3 data-en="B.Sc. in Mechanical Engineering"
-            data-fa="کارشناسی مهندسی مکانیک">
-            B.Sc. in Mechanical Engineering
-        </h3>
-        <p data-en="Fasa University"
-           data-fa="دانشگاه فسا">
-            Fasa University
+        <p class="hero-description"
+           data-en="Understanding fluid flow and heat transfer through computational simulation."
+           data-fa="درک جریان سیال و انتقال حرارت از طریق شبیه‌سازی‌های محاسباتی.">
+            Understanding fluid flow and heat transfer through computational simulation.
         </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+                <i class="fas fa-rocket"></i>
+                <span data-en="Explore Projects" data-fa="مشاهده پروژه‌ها">Explore Projects</span>
+            </a>
+
+            <a href="https://github.com/RezaForoozani97" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <i class="fab fa-github"></i>
+                <span data-en="View GitHub" data-fa="مشاهده گیت‌هاب">View GitHub</span>
+            </a>
+
+            <a href="#contact" class="btn btn-secondary">
+                <i class="fas fa-envelope"></i>
+                <span data-en="Contact Me" data-fa="تماس با من">Contact Me</span>
+            </a>
+        </div>
+
+        <div class="scroll-note">
+            <i class="fas fa-computer-mouse"></i>
+            <span data-en="SCROLL TO EXPLORE" data-fa="برای مشاهده بیشتر اسکرول کنید">SCROLL TO EXPLORE</span>
+        </div>
     </div>
-
-    <div class="research-interests">
-        <h2 data-en="Research Interests"
-            data-fa="علایق پژوهشی">
-            Research Interests
-        </h2>
-
-        <p data-en="Turbulence Modeling • High-Fidelity Computational Fluid Dynamics (CFD) • Aerodynamics • Gas Dynamics"
-           data-fa="مدل‌سازی آشفتگی • دینامیک سیالات محاسباتی با دقت بالا (CFD) • آیرودینامیک • دینامیک گازها">
-            Turbulence Modeling • High-Fidelity Computational Fluid Dynamics (CFD) • Aerodynamics • Gas Dynamics
-        </p>
-    </div>
-
 </section>
 
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-heading reveal">
+            <h2 data-en="About Me" data-fa="درباره من">About Me</h2>
+            <p data-en="A little introduction" data-fa="معرفی کوتاه">A little introduction</p>
+        </div>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section contact-section">
-        <div class="container">
-            <div class="section-header">
-                <span data-en="Get In Touch" data-fa="ارتباط با من">Get In Touch</span>
+        <div class="about-grid reveal">
+            <div class="about-text">
+                <p data-en="I am a Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and Thermal-Fluid Sciences. My interests include understanding complex fluid flows, heat transfer phenomena, and thermodynamic systems through numerical simulation and scientific computing."
+                   data-fa="من مهندس مکانیک با تمرکز بر دینامیک سیالات محاسباتی (CFD) و علوم حرارتی-سیال هستم. علاقه‌مندی‌های من شامل بررسی جریان‌های پیچیده سیال، پدیده‌های انتقال حرارت و سیستم‌های ترمودینامیکی از طریق شبیه‌سازی عددی و محاسبات علمی است.">
+                    I am a Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and Thermal-Fluid Sciences. My interests include understanding complex fluid flows, heat transfer phenomena, and thermodynamic systems through numerical simulation and scientific computing.
+                </p>
+
+                <p data-en="I am interested in applying mathematics, numerical methods, and engineering principles to real-world problems. I work with tools such as ANSYS Fluent, OpenFOAM, MATLAB, and Python."
+                   data-fa="به کاربرد ریاضیات، روش‌های عددی و اصول مهندسی برای حل مسائل واقعی علاقه‌مندم. از ابزارهایی مانند ANSYS Fluent، OpenFOAM، MATLAB و Python در زمینه‌های مرتبط استفاده می‌کنم.">
+                    I am interested in applying mathematics, numerical methods, and engineering principles to real-world problems. I work with tools such as ANSYS Fluent, OpenFOAM, MATLAB, and Python.
+                </p>
             </div>
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <i class="fab fa-github" style="font-size: 3.5rem; color: var(--electric-blue);"></i>
-                    <h3 style="margin: 1rem 0;">GitHub</h3>
-                    <a href="https://github.com/RezaForoozani97" target="_blank" style="color: var(--electric-blue); text-decoration: none; font-weight: 600;">github.com/RezaForoozani97</a>
-                </div>
-                <div class="contact-card">
-                    <i class="fas fa-envelope" style="font-size: 3.5rem; color: var(--electric-blue);"></i>
-                    <h3 style="margin: 1rem 0;">Email</h3>
-                    <p data-en="rezaforoozani97@gmail.com" data-fa="ایمیل شما">rezaforoozani97@gmail.com</p>
-                </div>
-                <div class="contact-card">
-                    <i class="fab fa-linkedin" style="font-size: 3.5rem; color: var(--electric-blue);"></i>
-                    <h3 style="margin: 1rem 0;">LinkedIn</h3>
-                    <p data-en="linkedin.com/in/rezaforoozani" data-fa="لینکدین شما">linkedin.com/in/rezaforoozani</p>
-                </div>
+
+            <div class="profile-frame">
+                <img src="assets/40281.jpg" alt="Reza Foroozani - Mechanical Engineer">
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <footer class="footer">
-        <p data-en="&copy; 2026 Reza Foroozani | All rights reserved" data-fa="&copy; ۱۴۰۴ رضا فروزانی | تمام حقوق محفوظ است">© 2026 Reza Foroozani | All rights reserved</p>
-    </footer>
+<section class="section" id="expertise">
+    <div class="container">
+        <div class="section-heading reveal">
+            <h2 data-en="Technical Expertise" data-fa="تخصص‌های فنی">Technical Expertise</h2>
+            <p data-en="Core engineering fields" data-fa="حوزه‌های تخصصی مهندسی">Core engineering fields</p>
+        </div>
 
-    <script>
-        // Language support
-        const translations = {
-            en: {
-                "Reza Foroozani": "Reza Foroozani",
-                "Mechanical Engineer | CFD & Thermal-Fluid Sciences": "Mechanical Engineer | CFD & Thermal-Fluid Sciences",
-                '"Understanding Fluid Flow and Heat Transfer Through Computational Simulation."': '"Understanding Fluid Flow and Heat Transfer Through Computational Simulation."',
-                "Explore Projects": "Explore Projects",
-                "View GitHub": "View GitHub",
-                "About Me": "About Me",
-                "I am a passionate Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and Thermal-Fluid Sciences. My work focuses on understanding complex fluid flows, heat transfer phenomena, and thermodynamic systems through advanced numerical simulation and scientific computing.": "I am a passionate Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and Thermal-Fluid Sciences. My work focuses on understanding complex fluid flows, heat transfer phenomena, and thermodynamic systems through advanced numerical simulation and scientific computing.",
-                "Driven by a deep curiosity in the physics of nature and the power of mathematics to solve real-world engineering challenges, I continuously explore new methodologies in ANSYS, OpenFOAM, MATLAB, and Python-based simulations.": "Driven by a deep curiosity in the physics of nature and the power of mathematics to solve real-world engineering challenges, I continuously explore new methodologies in ANSYS, OpenFOAM, MATLAB, and Python-based simulations.",
-                "Technical Expertise": "Technical Expertise",
-                "Computational Fluid Dynamics": "Computational Fluid Dynamics",
-                "Advanced simulation of incompressible and compressible flows using finite volume and finite element methods.": "Advanced simulation of incompressible and compressible flows using finite volume and finite element methods.",
-                "Fluid Mechanics": "Fluid Mechanics",
-                "Turbulence modeling, boundary layer theory, multiphase flows, and vortex dynamics.": "Turbulence modeling, boundary layer theory, multiphase flows, and vortex dynamics.",
-                "Heat Transfer": "Heat Transfer",
-                "Conjugate heat transfer, forced and natural convection, radiation modeling.": "Conjugate heat transfer, forced and natural convection, radiation modeling.",
-                "Thermodynamics": "Thermodynamics",
-                "Cycle analysis, second law efficiency, exergy analysis, and property evaluation.": "Cycle analysis, second law efficiency, exergy analysis, and property evaluation.",
-                "Numerical Methods": "Numerical Methods",
-                "Finite difference, finite volume, finite element, and high-order schemes for PDEs.": "Finite difference, finite volume, finite element, and high-order schemes for PDEs.",
-                "Scientific Computing": "Scientific Computing",
-                "Parallel programming, GPU acceleration, and high-performance computing for large-scale simulations.": "Parallel programming, GPU acceleration, and high-performance computing for large-scale simulations.",
-                "Software & Technical Skills": "Software & Technical Skills",
-                "Engineering Projects": "Engineering Projects",
-                "Channel Flow with Reynolds Stress Transport Model": "Channel Flow with Reynolds Stress Transport Model",
-                "RANS turbulence modeling for fully developed channel flow at Re = 5000.": "RANS turbulence modeling for fully developed channel flow at Re = 5000.",
-                "Methodology: Finite volume discretization, k-ε realizable + Reynolds stress transport closure.": "Methodology: Finite volume discretization, k-ε realizable + Reynolds stress transport closure.",
-                "Software: ANSYS Fluent, OpenFOAM": "Software: ANSYS Fluent, OpenFOAM",
-                "View Contour": "View Contour",
-                "Conjugate Heat Transfer in Heat Exchanger": "Conjugate Heat Transfer in Heat Exchanger",
-                "Steady-state conjugate HT analysis of shell-and-tube exchanger with turbulent flow.": "Steady-state conjugate HT analysis of shell-and-tube exchanger with turbulent flow.",
-                "Methodology: Energy equation coupling, solid-fluid interface continuity.": "Methodology: Energy equation coupling, solid-fluid interface continuity.",
-                "Software: ANSYS Fluent": "Software: ANSYS Fluent",
-                "View Temperature": "View Temperature",
-                "Vortex Street behind Cylinder": "Vortex Street behind Cylinder",
-                "LES simulation of laminar vortex shedding at Re = 1000.": "LES simulation of laminar vortex shedding at Re = 1000.",
-                "Methodology: Dynamic Smagorinsky model, immersed boundary method.": "Methodology: Dynamic Smagorinsky model, immersed boundary method.",
-                "Software: OpenFOAM": "Software: OpenFOAM",
-                "View Streamlines": "View Streamlines",
-                "Get In Touch": "Get In Touch",
-                "GitHub": "GitHub",
-                "github.com/RezaForoozani97": "github.com/RezaForoozani97",
-                "Email": "Email",
-                "your.email@example.com": "your.email@example.com",
-                "LinkedIn": "LinkedIn",
-                "linkedin.com/in/rezaforoozani": "linkedin.com/in/rezaforoozani",
-                "Education & Research": "Education & Research",
-                "Mechanical Engineering": "Mechanical Engineering",
-                "[University Name] | [Graduation Year]": "[University Name] | [Graduation Year]",
-                "Research Interests": "Research Interests",
-                "Turbulence modeling • Conjugate heat transfer • High-fidelity CFD • GPU-accelerated simulations": "Turbulence modeling • Conjugate heat transfer • High-fidelity CFD • GPU-accelerated simulations",
-                "مهندس مکانیک | CFD و علوم حرارتی-سیال": "مهندس مکانیک | CFD و علوم حرارتی-سیال",
-                '"درک جریان سیال و انتقال حرارت از طریق شبیه‌سازی کامپیوتری"': '"درک جریان سیال و انتقال حرارت از طریق شبیه‌سازی کامپیوتری"',
-                "مشاهده پروژه‌ها": "مشاهده پروژه‌ها",
-                "مشاهده گیت‌هاب": "مشاهده گیت‌هاب",
-                "درباره من": "درباره من",
-                "تخصص‌های فنی": "تخصص‌های فنی",
-                "حرکت سیال محاسباتی": "حرکت سیال محاسباتی",
-                "شبیه‌سازی پیشرفته جریان‌های تراکم‌پذیر و غیرفشرده با روش‌های حجمی محدود و عنصر محدود.": "شبیه‌سازی پیشرفته جریان‌های تراکم‌پذیر و غیرفشرده با روش‌های حجمی محدود و عنصر محدود.",
-                "مکانیک سیال": "مکانیک سیال",
-                "مدل‌سازی آشفتگی، نظریه لایه مرزی، جریان‌های چندفازی و دینامیک گرداب.": "مدل‌سازی آشفتگی، نظریه لایه مرزی، جریان‌های چندفازی و دینامیک گرداب.",
-                "انتقال حرارت": "انتقال حرارت",
-                "انتقال حرارت هم‌مشت، کنوکسیون اجباری و طبیعی، مدل‌سازی تشعشع.": "انتقال حرارت هم‌مشت، کنوکسیون اجباری و طبیعی، مدل‌سازی تشعشع.",
-                "ترمودینامیک": "ترمودینامیک",
-                "تحلیل چرخه‌ها، کارایی قانون دوم، تحلیل اکسرژی و ارزیابی خواص.": "تحلیل چرخه‌ها، کارایی قانون دوم، تحلیل اکسرژی و ارزیابی خواص.",
-                "روش‌های عددی": "روش‌های عددی",
-                "تفاوت محدود، حجمی محدود، عنصر محدود و روش‌های مرتبه بالا برای معادلات دیفرانسیل جزئی.": "تفاوت محدود، حجمی محدود، عنصر محدود و روش‌های مرتبه بالا برای معادلات دیفرانسیل جزئی.",
-                "محاسبات علمی": "محاسبات علمی",
-                "برنامه‌نویسی موازی، شتاب‌دهی GPU و محاسبات با عملکرد بالا برای شبیه‌سازی‌های مقیاس بزرگ.": "برنامه‌نویسی موازی، شتاب‌دهی GPU و محاسبات با عملکرد بالا برای شبیه‌سازی‌های مقیاس بزرگ.",
-                "نرم‌افزارها و مهارت‌های فنی": "نرم‌افزارها و مهارت‌های فنی",
-                "پروژه‌های مهندسی": "پروژه‌های مهندسی",
-                "جریان کانال با مدل تنش‌های بازنمایی Reynolds": "جریان کانال با مدل تنش‌های بازنمایی Reynolds",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "مهندسی مکانیک": "مهندسی مکانیک",
-                "[دانشگاه نام] | [سال فارغ‌التحصیلی]": "[دانشگاه نام] | [سال فارغ‌التحصیلی]",
-                "علاقه‌های پژوهشی": "علاقه‌های پژوهشی",
-                "مدل‌سازی آشفتگی • انتقال حرارت هم‌مشت • CFD با دقت بالا • شبیه‌سازی‌های شتاب‌دهی شده با GPU": "مدل‌سازی آشفتگی • انتقال حرارت هم‌مشت • CFD با دقت بالا • شبیه‌سازی‌های شتاب‌دهی شده با GPU",
-                "ارتباط با من": "ارتباط با من",
-                "ایمیل شما": "ایمیل شما",
-                "لینکدین شما": "لینکدین شما",
-                "تحصیلات و پژوهش": "تحصیلات و پژوهش",
-                "مهندسی مکانیک": "مهندسی مکانیک",
-                "مهندسی مکانیک": "مهندسی مکانیک"
-            },
-            fa: {
-                "Reza Foroozani": "رضا فروزانی",
-                "Mechanical Engineer | CFD & Thermal-Fluid Sciences": "مهندس مکانیک | CFD و علوم حرارتی-سیال",
-                '"Understanding Fluid Flow and Heat Transfer Through Computational Simulation."': '"درک جریان سیال و انتقال حرارت از طریق شبیه‌سازی کامپیوتری"',
-                "Explore Projects": "مشاهده پروژه‌ها",
-                "View GitHub": "مشاهده گیت‌هاب",
-                "About Me": "درباره من",
-                "I am a passionate Mechanical Engineer specializing in Computational Fluid Dynamics (CFD) and Thermal-Fluid Sciences. My work focuses on understanding complex fluid flows, heat transfer phenomena, and thermodynamic systems through advanced numerical simulation and scientific computing.": "من یک مهندس مکانیک پرشور با تمرکز بر شبیه‌سازی عددی جریان سیال (CFD) و علوم حرارتی-سیال هستم. کارهایم شامل درک پدیده‌های جریان سیال پیچیده، انتقال حرارت و سیستم‌های ترمودینامیکی از طریق شبیه‌سازی عددی پیشرفته و محاسبات علمی می‌شود.",
-                "Driven by a deep curiosity in the physics of nature and the power of mathematics to solve real-world engineering challenges, I continuously explore new methodologies in ANSYS, OpenFOAM, MATLAB, and Python-based simulations.": "به دلیل کنجکاوی عمیق در فیزیک طبیعت و قدرت ریاضیات در حل چالش‌های مهندسی واقعی، من به طور مداوم روش‌های جدید در شبیه‌سازی‌های ANSYS، OpenFOAM، MATLAB و Python را بررسی می‌کنم.",
-                "Technical Expertise": "تخصص‌های فنی",
-                "Computational Fluid Dynamics": "حرکت سیال محاسباتی",
-                "Advanced simulation of incompressible and compressible flows using finite volume and finite element methods.": "شبیه‌سازی پیشرفته جریان‌های تراکم‌پذیر و غیرفشرده با روش‌های حجمی محدود و عنصر محدود.",
-                "Fluid Mechanics": "مکانیک سیال",
-                "Turbulence modeling, boundary layer theory, multiphase flows, and vortex dynamics.": "مدل‌سازی آشفتگی، نظریه لایه مرزی، جریان‌های چندفازی و دینامیک گرداب.",
-                "Heat Transfer": "انتقال حرارت",
-                "Conjugate heat transfer, forced and natural convection, radiation modeling.": "انتقال حرارت هم‌مشت، کنوکسیون اجباری و طبیعی، مدل‌سازی تشعشع.",
-                "Thermodynamics": "ترمودینامیک",
-                "Cycle analysis, second law efficiency, exergy analysis, and property evaluation.": "تحلیل چرخه‌ها، کارایی قانون دوم، تحلیل اکسرژی و ارزیابی خواص.",
-                "Numerical Methods": "روش‌های عددی",
-                "Finite difference, finite volume, finite element, and high-order schemes for PDEs.": "تفاوت محدود، حجمی محدود، عنصر محدود و روش‌های مرتبه بالا برای معادلات دیفرانسیل جزئی.",
-                "Scientific Computing": "محاسبات علمی",
-                "Parallel programming, GPU acceleration, and high-performance computing for large-scale simulations.": "برنامه‌نویسی موازی، شتاب‌دهی GPU و محاسبات با عملکرد بالا برای شبیه‌سازی‌های مقیاس بزرگ.",
-                "Software & Technical Skills": "نرم‌افزارها و مهارت‌های فنی",
-                "Engineering Projects": "پروژه‌های مهندسی",
-                "Channel Flow with Reynolds Stress Transport Model": "جریان کانال با مدل تنش‌های بازنمایی Reynolds",
-                "RANS turbulence modeling for fully developed channel flow at Re = 5000.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "Methodology: Finite volume discretization, k-ε realizable + Reynolds stress transport closure.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "Software: ANSYS Fluent, OpenFOAM": "نرم‌افزار: ANSYS Fluent، OpenFOAM",
-                "View Contour": "مشاهده کانتور",
-                "Conjugate Heat Transfer in Heat Exchanger": "انتقال حرارت هم‌مشت در مبدل حرارتی",
-                "Steady-state conjugate HT analysis of shell-and-tube exchanger with turbulent flow.": "تحلیل حالت پایدار HT هم‌مشت مبدل پوسته-کوله‌ای با جریان آشفته.",
-                "Methodology: Energy equation coupling, solid-fluid interface continuity.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "Software: ANSYS Fluent": "نرم‌افزار: ANSYS Fluent",
-                "View Temperature": "مشاهده دما",
-                "Vortex Street behind Cylinder": "رج به چرخه‌ای پشت استوانه",
-                "LES simulation of laminar vortex shedding at Re = 1000.": "شبیه‌سازی LES جریان جداکننده لایه‌ای در Re = 1000.",
-                "Methodology: Dynamic Smagorinsky model, immersed boundary method.": "مدل‌سازی آشفتگی RANS برای جریان کانال کاملاً توسعه‌یافته در Re = 5000.",
-                "Software: OpenFOAM": "نرم‌افزار: OpenFOAM",
-                "View Streamlines": "مشاهده خطوط جریان",
-                "Get In Touch": "ارتباط با من",
-                "GitHub": "گیت‌هاب",
-                "github.com/RezaForoozani97": "github.com/RezaForoozani97",
-                "Email": "ایمیل",
-                "your.email@example.com": "ایمیل شما",
-                "LinkedIn": "لینکدین",
-                "linkedin.com/in/rezaforoozani": "لینکدین شما",
-                "Education & Research": "تحصیلات و پژوهش",
-                "Mechanical Engineering": "مهندسی مکانیک",
-                "[University Name] | [Graduation Year]": "[دانشگاه نام] | [سال فارغ‌التحصیلی]",
-                "Research Interests": "علاقه‌های پژوهشی",
-                "Turbulence modeling • Conjugate heat transfer • High-fidelity CFD • GPU-accelerated simulations": "مدل‌سازی آشفتگی • انتقال حرارت هم‌مشت • CFD با دقت بالا • شبیه‌سازی‌های شتاب‌دهی شده با GPU"
-            }
-        };
+        <div class="expertise-grid">
 
-        function updateLanguage(lang) {
-            document.documentElement.setAttribute('lang', lang);
-            document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
-            
-            document.querySelectorAll('[data-en], [data-fa]').forEach(el => {
-                const key = el.getAttribute('data-' + lang);
-                if (key) el.textContent = key;
-            });
-            
-            // Update active language button
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('data-lang') === lang) {
-                    btn.classList.add('active');
-                }
-            });
+            <article class="expertise-card reveal">
+                <i class="fas fa-wind"></i>
+                <h3 data-en="Computational Fluid Dynamics" data-fa="دینامیک سیالات محاسباتی">Computational Fluid Dynamics</h3>
+                <p data-en="Numerical simulation of incompressible and compressible flows using computational methods."
+                   data-fa="شبیه‌سازی عددی جریان‌های تراکم‌پذیر و تراکم‌ناپذیر با استفاده از روش‌های محاسباتی.">
+                    Numerical simulation of incompressible and compressible flows using computational methods.
+                </p>
+            </article>
+
+            <article class="expertise-card reveal">
+                <i class="fas fa-water"></i>
+                <h3 data-en="Fluid Mechanics" data-fa="مکانیک سیالات">Fluid Mechanics</h3>
+                <p data-en="Turbulence modeling, boundary layers, multiphase flows, and vortex dynamics."
+                   data-fa="مدل‌سازی آشفتگی، لایه‌های مرزی، جریان‌های چندفازی و دینامیک گردابه‌ها.">
+                    Turbulence modeling, boundary layers, multiphase flows, and vortex dynamics.
+                </p>
+            </article>
+
+            <article class="expertise-card reveal">
+                <i class="fas fa-temperature-half"></i>
+                <h3 data-en="Heat Transfer" data-fa="انتقال حرارت">Heat Transfer</h3>
+                <p data-en="Conduction, convection, radiation, and conjugate heat transfer."
+                   data-fa="رسانش، جابه‌جایی، تشعشع و انتقال حرارت مزدوج.">
+                    Conduction, convection, radiation, and conjugate heat transfer.
+                </p>
+            </article>
+
+            <article class="expertise-card reveal">
+                <i class="fas fa-temperature-high"></i>
+                <h3 data-en="Thermodynamics" data-fa="ترمودینامیک">Thermodynamics</h3>
+                <p data-en="Thermodynamic cycle analysis, energy efficiency, and exergy evaluation."
+                   data-fa="تحلیل چرخه‌های ترمودینامیکی، بازده انرژی و ارزیابی اکسرژی.">
+                    Thermodynamic cycle analysis, energy efficiency, and exergy evaluation.
+                </p>
+            </article>
+
+            <article class="expertise-card reveal">
+                <i class="fas fa-cubes"></i>
+                <h3 data-en="Numerical Methods" data-fa="روش‌های عددی">Numerical Methods</h3>
+                <p data-en="Finite difference, finite volume, and finite element methods for engineering problems."
+                   data-fa="روش‌های تفاضل محدود، حجم محدود و اجزای محدود برای مسائل مهندسی.">
+                    Finite difference, finite volume, and finite element methods for engineering problems.
+                </p>
+            </article>
+
+            <article class="expertise-card reveal">
+                <i class="fas fa-microchip"></i>
+                <h3 data-en="Scientific Computing" data-fa="محاسبات علمی">Scientific Computing</h3>
+                <p data-en="Scientific programming, computational modeling, and data analysis."
+                   data-fa="برنامه‌نویسی علمی، مدل‌سازی محاسباتی و تحلیل داده‌ها.">
+                    Scientific programming, computational modeling, and data analysis.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section-heading reveal">
+            <h2 data-en="Engineering Projects" data-fa="پروژه‌های مهندسی">Engineering Projects</h2>
+            <p data-en="Selected computational and engineering studies" data-fa="نمونه‌ای از مطالعات محاسباتی و مهندسی">Selected computational and engineering studies</p>
+        </div>
+
+        <div class="project-grid">
+
+            <article class="project-card reveal">
+                <div class="project-image">
+                    <i class="fas fa-gauge-high"></i>
+                    <span>CFD / RANS</span>
+                </div>
+
+                <div class="project-info">
+                    <h3 data-en="Channel Flow with Reynolds Stress Transport Model"
+                        data-fa="جریان کانال با مدل انتقال تنش رینولدز">
+                        Channel Flow with Reynolds Stress Transport Model
+                    </h3>
+
+                    <p data-en="RANS turbulence modeling for fully developed channel flow at Re = 5000."
+                       data-fa="مدل‌سازی آشفتگی RANS برای جریان کاملاً توسعه‌یافته در کانال با عدد رینولدز ۵۰۰۰.">
+                        RANS turbulence modeling for fully developed channel flow at Re = 5000.
+                    </p>
+
+                    <p class="project-meta" data-en="Method: Finite Volume Method and turbulence modeling."
+                       data-fa="روش: روش حجم محدود و مدل‌سازی آشفتگی.">
+                        Method: Finite Volume Method and turbulence modeling.
+                    </p>
+
+                    <p class="project-meta" data-en="Software: ANSYS Fluent, OpenFOAM"
+                       data-fa="نرم‌افزار: ANSYS Fluent، OpenFOAM">
+                        Software: ANSYS Fluent, OpenFOAM
+                    </p>
+
+                    <a href="#" class="project-link" data-en="View Results" data-fa="مشاهده نتایج">View Results</a>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-image" style="background:linear-gradient(135deg,#49316b,#14223d)">
+                    <i class="fas fa-cube"></i>
+                    <span>HEAT TRANSFER</span>
+                </div>
+
+                <div class="project-info">
+                    <h3 data-en="Conjugate Heat Transfer in Heat Exchanger"
+                        data-fa="انتقال حرارت مزدوج در مبدل حرارتی">
+                        Conjugate Heat Transfer in Heat Exchanger
+                    </h3>
+
+                    <p data-en="Steady-state conjugate heat transfer analysis of a shell-and-tube heat exchanger."
+                       data-fa="تحلیل انتقال حرارت مزدوج در حالت پایدار برای یک مبدل حرارتی پوسته و لوله.">
+                        Steady-state conjugate heat transfer analysis of a shell-and-tube heat exchanger.
+                    </p>
+
+                    <p class="project-meta" data-en="Method: Energy equation coupling and interface continuity."
+                       data-fa="روش: کوپل معادله انرژی و پیوستگی در فصل مشترک جامد و سیال.">
+                        Method: Energy equation coupling and interface continuity.
+                    </p>
+
+                    <p class="project-meta" data-en="Software: ANSYS Fluent"
+                       data-fa="نرم‌افزار: ANSYS Fluent">
+                        Software: ANSYS Fluent
+                    </p>
+
+                    <a href="#" class="project-link" data-en="View Results" data-fa="مشاهده نتایج">View Results</a>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-image" style="background:linear-gradient(135deg,#174e43,#10253a)">
+                    <i class="fas fa-water"></i>
+                    <span>VORTEX DYNAMICS</span>
+                </div>
+
+                <div class="project-info">
+                    <h3 data-en="Vortex Shedding behind a Cylinder"
+                        data-fa="تشکیل گردابه در پشت استوانه">
+                        Vortex Shedding behind a Cylinder
+                    </h3>
+
+                    <p data-en="Numerical study of unsteady flow and vortex shedding behind a circular cylinder."
+                       data-fa="مطالعه عددی جریان ناپایا و ریزش گردابه در پشت یک استوانه دایره‌ای.">
+                        Numerical study of unsteady flow and vortex shedding behind a circular cylinder.
+                    </p>
+
+                    <p class="project-meta" data-en="Method: Unsteady flow simulation and flow visualization."
+                       data-fa="روش: شبیه‌سازی جریان ناپایا و مصورسازی جریان.">
+                        Method: Unsteady flow simulation and flow visualization.
+                    </p>
+
+                    <p class="project-meta" data-en="Software: OpenFOAM"
+                       data-fa="نرم‌افزار: OpenFOAM">
+                        Software: OpenFOAM
+                    </p>
+
+                    <a href="#" class="project-link" data-en="View Results" data-fa="مشاهده نتایج">View Results</a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="skills">
+    <div class="container">
+        <div class="section-heading reveal">
+            <h2 data-en="Software & Technical Skills" data-fa="نرم‌افزارها و مهارت‌های فنی">Software & Technical Skills</h2>
+            <p data-en="Tools and technologies" data-fa="ابزارها و فناوری‌ها">Tools and technologies</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-item reveal">
+                <i class="fas fa-chart-line"></i>
+                <h3>ANSYS Fluent</h3>
+            </div>
+
+            <div class="skill-item reveal">
+                <i class="fas fa-cubes"></i>
+                <h3>ANSYS CFX</h3>
+            </div>
+
+            <div class="skill-item reveal">
+                <i class="fas fa-water"></i>
+                <h3>OpenFOAM</h3>
+            </div>
+
+            <div class="skill-item reveal">
+                <i class="fas fa-square-root-variable"></i>
+                <h3>MATLAB</h3>
+            </div>
+
+            <div class="skill-item reveal">
+                <i class="fab fa-python"></i>
+                <h3>Python</h3>
+            </div>
+
+            <div class="skill-item reveal">
+                <i class="fas fa-drafting-compass"></i>
+                <h3>SolidWorks</h3>
+            </div>
+
+            <div class="skill-item reveal">
+                <i class="fas fa-ruler-combined"></i>
+                <h3>AutoCAD</h3>
+            </div>
+
+            <div class="skill-item reveal">
+                <i class="fas fa-chart-area"></i>
+                <h3>ParaView</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="education">
+    <div class="container">
+        <div class="section-heading reveal">
+            <h2 data-en="Education & Research" data-fa="تحصیلات و پژوهش">Education & Research</h2>
+            <p data-en="Academic background and research interests" data-fa="سوابق تحصیلی و زمینه‌های پژوهشی">Academic background and research interests</p>
+        </div>
+
+        <div class="education-list">
+
+            <div class="education-item reveal">
+                <h3 data-en="M.Sc. in Mechanical Engineering"
+                    data-fa="کارشناسی ارشد مهندسی مکانیک">
+                    M.Sc. in Mechanical Engineering
+                </h3>
+                <p data-en="Shiraz University of Technology | Mechanical Engineering"
+                   data-fa="دانشگاه صنعتی شیراز | مهندسی مکانیک">
+                    Shiraz University of Technology | Mechanical Engineering
+                </p>
+            </div>
+
+            <div class="education-item reveal">
+                <h3 data-en="B.Sc. in Mechanical Engineering"
+                    data-fa="کارشناسی مهندسی مکانیک">
+                    B.Sc. in Mechanical Engineering
+                </h3>
+                <p data-en="Fasa University"
+                   data-fa="دانشگاه فسا">
+                    Fasa University
+                </p>
+            </div>
+
+            <div class="research-box reveal">
+                <h3 data-en="Research Interests" data-fa="علایق پژوهشی">Research Interests</h3>
+                <p data-en="Turbulence Modeling • High-Fidelity CFD • Aerodynamics • Gas Dynamics • Heat Transfer"
+                   data-fa="مدل‌سازی آشفتگی • دینامیک سیالات محاسباتی با دقت بالا • آیرودینامیک • دینامیک گازها • انتقال حرارت">
+                    Turbulence Modeling • High-Fidelity CFD • Aerodynamics • Gas Dynamics • Heat Transfer
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container">
+        <div class="section-heading reveal">
+            <h2 data-en="Get In Touch" data-fa="ارتباط با من">Get In Touch</h2>
+            <p data-en="Feel free to contact me" data-fa="برای ارتباط با من از راه‌های زیر استفاده کنید">Feel free to contact me</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card reveal">
+                <i class="fab fa-github"></i>
+                <h3>GitHub</h3>
+                <a href="https://github.com/RezaForoozani97" target="_blank" rel="noopener noreferrer">
+                    github.com/RezaForoozani97
+                </a>
+            </div>
+
+            <div class="contact-card reveal">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <a href="mailto:rezaforoozani97@gmail.com">
+                    rezaforoozani97@gmail.com
+                </a>
+            </div>
+
+            <div class="contact-card reveal">
+                <i class="fab fa-linkedin"></i>
+                <h3>LinkedIn</h3>
+                <a href="https://linkedin.com/in/rezaforoozani" target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/rezaforoozani
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p data-en="© 2027 Reza Foroozani. All rights reserved."
+       data-fa="© ۱۴۰۵ رضا فروزانی. تمامی حقوق محفوظ است.">
+        © 2027 Reza Foroozani. All rights reserved.
+    </p>
+</footer>
+
+<script>
+// ======================================
+// LANGUAGE SWITCH
+// ======================================
+
+function updateLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('fa', lang === 'fa');
+
+    document.querySelectorAll('[data-en][data-fa]').forEach(element => {
+        element.textContent = element.getAttribute(`data-${lang}`);
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(button => {
+        const active = button.dataset.lang === lang;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+    });
+
+    localStorage.setItem('portfolio-language', lang);
+}
+
+document.querySelectorAll('.lang-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        updateLanguage(button.dataset.lang);
+    });
+});
+
+// Restore selected language
+const savedLanguage = localStorage.getItem('portfolio-language');
+updateLanguage(savedLanguage === 'fa' ? 'fa' : 'en');
+
+
+// ======================================
+// MOBILE NAVIGATION
+// ======================================
+
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+function closeMenu() {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+}
+
+menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fas fa-xmark"></i>'
+        : '<i class="fas fa-bars"></i>';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu();
+});
+
+
+// ======================================
+// SCROLL REVEAL
+// ======================================
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
         }
+    });
+}, { threshold: 0.12 });
 
-        // Language switch
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const lang = btn.getAttribute('data-lang');
-                updateLanguage(lang);
-            });
-        });
+document.querySelectorAll('.reveal').forEach(element => {
+    revealObserver.observe(element);
+});
 
-        // Mobile menu
-        const menuToggle = document.getElementById('menu-toggle');
-        const navLinks = document.getElementById('nav-links');
-        
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
 
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
+// ======================================
+// CFD-INSPIRED CANVAS ANIMATION
+// ======================================
 
-        // Scroll reveal
-        function revealOnScroll() {
-            const reveals = document.querySelectorAll('.section');
-            reveals.forEach(section => {
-                const rect = section.getBoundingClientRect();
-                if (rect.top < window.innerHeight * 0.85) {
-                    section.classList.add('active');
-                }
-            });
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+let animationFrame;
+let canvasWidth = 0;
+let canvasHeight = 0;
+
+function resizeCanvas() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvasWidth = window.innerWidth;
+    canvasHeight = window.innerHeight;
+
+    canvas.width = canvasWidth * ratio;
+    canvas.height = canvasHeight * ratio;
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const count = window.innerWidth < 600 ? 35 : 75;
+
+    particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvasWidth,
+        y: Math.random() * canvasHeight,
+        vx: (Math.random() - .5) * .45,
+        vy: (Math.random() - .5) * .45,
+        radius: Math.random() * 1.8 + .6
+    }));
+}
+
+function drawParticles() {
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+    particles.forEach((particle, index) => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        if (particle.x < 0 || particle.x > canvasWidth) particle.vx *= -1;
+        if (particle.y < 0 || particle.y > canvasHeight) particle.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,212,255,.65)';
+        ctx.fill();
+
+        for (let j = index + 1; j < particles.length; j++) {
+            const other = particles[j];
+            const dx = particle.x - other.x;
+            const dy = particle.y - other.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 110) {
+                ctx.beginPath();
+                ctx.moveTo(particle.x, particle.y);
+                ctx.lineTo(other.x, other.y);
+                ctx.strokeStyle = `rgba(0,212,255,${.12 * (1 - distance / 110)})`;
+                ctx.lineWidth = .7;
+                ctx.stroke();
+            }
         }
-        
-        window.addEventListener('scroll', revealOnScroll);
-        window.addEventListener('load', revealOnScroll);
+    });
 
-        // Simple canvas animation for hero (CFD-inspired background)
-        function createHeroCanvas() {
-            const canvas = document.getElementById('hero-canvas');
-            const ctx = canvas.getContext('2d');
-            let w, h;
-            
-            function resize() {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-            }
-            
-            resize();
-            window.addEventListener('resize', resize);
-            
-            let particles = [];
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * w;
-                    this.y = Math.random() * h;
-                    this.vx = (Math.random() - 0.5) * 0.8;
-                    this.vy = (Math.random() - 0.5) * 0.8;
-                    this.size = Math.random() * 3 + 1;
-                    this.color = `rgba(0, 212, 255, ${Math.random() * 0.6 + 0.3})`;
-                }
-                
-                update() {
-                    this.x += this.vx;
-                    this.y += this.vy;
-                    
-                    if (this.x < 0 || this.x > w) this.vx *= -1;
-                    if (this.y < 0 || this.y > h) this.vy *= -1;
-                }
-                
-                draw() {
-                    ctx.fillStyle = this.color;
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            
-            for (let i = 0; i < 80; i++) {
-                particles.push(new Particle());
-            }
-            
-            function animate() {
-                ctx.fillStyle = 'rgba(10, 20, 40, 0.15)';
-                ctx.fillRect(0, 0, w, h);
-                
-                particles.forEach(p => {
-                    p.update();
-                    p.draw();
-                });
-                
-                requestAnimationFrame(animate);
-            }
-            
-            animate();
-        }
-        
-        // Initialize everything
-        window.onload = () => {
-            createHeroCanvas();
-            updateLanguage('en'); // default English
-            
-            // Keyboard accessibility
-            document.addEventListener('keydown', e => {
-                if (e.metaKey && e.key === 'k') {
-                    e.preventDefault();
-                    alert('Portfolio ready for screen readers. All sections accessible via tab order.');
-                }
-            });
-            
-            console.log('%c✅ Premium Mechanical Engineering Portfolio ready for Reza Foroozani\nDeploy to https://rezaforoozani97.github.io', 'color:#00f0ff; font-size:13px;');
-        };
-    </script>
+    animationFrame = requestAnimationFrame(drawParticles);
+}
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (!reducedMotion.matches) {
+    resizeCanvas();
+    drawParticles();
+
+    window.addEventListener('resize', resizeCanvas);
+}
+</script>
+
 </body>
 </html>
